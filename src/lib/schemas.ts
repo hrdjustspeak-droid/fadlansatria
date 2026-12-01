@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import { YOUTUBE_PATTERN } from './youtube';
 import { PRESET_IDS } from './themes';
+import { CONTENT_ICON_KEYS } from './icons.mjs';
 
 // Skema bersama. WAJIB sinkron dengan src/lib/cms-fields.mjs (dicek oleh src/lib/cms-sync.test.ts).
 
@@ -163,7 +164,18 @@ export const sectionSchemas = {
     eyebrow: optText(40),
     title: optText(80),
     intro: optText(240),
-    items: z.array(z.object({ title: text(60), description: text(300), price: optText(40), cta: ctaSchema })).min(1),
+    items: z
+      .array(
+        z.object({
+          // Kosong = tampil angka (varian bernomor) / tanpa ikon (varian kartu).
+          icon: z.enum(CONTENT_ICON_KEYS as [string, ...string[]]).optional(),
+          title: text(60),
+          description: text(300),
+          price: optText(40),
+          cta: ctaSchema,
+        }),
+      )
+      .min(1),
   }),
   faq: z.object({
     type: z.literal('faq'),

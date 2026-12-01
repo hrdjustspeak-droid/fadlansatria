@@ -2,6 +2,7 @@
 import type { Section } from '../../lib/schemas';
 import SectionHeading from '../ui/SectionHeading.astro';
 import CtaLink from '../ui/CtaLink.astro';
+import ContentIcon from '../ui/ContentIcon.astro';
 
 import { ed } from '../../lib/edit';
 interface Props {
@@ -19,6 +20,11 @@ const { data } = Astro.props;
         <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3" role="list">
           {data.items.map((s, i) => (
             <li class:list={['card flex flex-col gap-4 p-8', s.cta && 'card-hover']} data-reveal>
+              {s.icon && (
+                <span class="svc-icon" aria-hidden="true">
+                  <ContentIcon name={s.icon} />
+                </span>
+              )}
               <h3 class="h3" {...ed(l, `items.${i}.title`)}>{s.title}</h3>
               <p class="text-muted" {...ed(l, `items.${i}.description`)}>{s.description}</p>
               {(s.price || s.cta) && (
@@ -35,9 +41,17 @@ const { data } = Astro.props;
         <ol class="divider-t" role="list">
           {data.items.map((s, i) => (
             <li class="divider-b grid gap-4 py-8 md:grid-cols-12 md:gap-8" data-reveal>
-              <span class="num md:col-span-2" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
+              {s.icon ? (
+                <span class="md:col-span-2" aria-hidden="true">
+                  <span class="svc-icon">
+                    <ContentIcon name={s.icon} />
+                  </span>
+                </span>
+              ) : (
+                <span class="num md:col-span-2" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              )}
               <h3 class="h3 md:col-span-4" {...ed(l, `items.${i}.title`)}>{s.title}</h3>
               <div class="md:col-span-6">
                 <p class="text-muted" {...ed(l, `items.${i}.description`)}>{s.description}</p>
@@ -59,5 +73,17 @@ const { data } = Astro.props;
     line-height: 1;
     color: var(--accent);
     font-weight: var(--heading-weight);
+  }
+  /* Ikon kegiatan: garis tipis warna aksen di dalam lingkaran bergaris, senada tombol carousel. */
+  .svc-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--accent);
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
   }
 </style>

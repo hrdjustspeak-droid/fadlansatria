@@ -26,14 +26,17 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "tent",
           "title": "Leadership camps",
           "description": "Multi-day programs combining simulations, teamwork challenges, and reflection."
         },
         {
+          "icon": "compass",
           "title": "Organization coaching",
           "description": "Support for student and youth organizations on planning and team management."
         },
         {
+          "icon": "hand-heart",
           "title": "Community projects",
           "description": "Participants design and run small projects that solve a real local problem."
         }

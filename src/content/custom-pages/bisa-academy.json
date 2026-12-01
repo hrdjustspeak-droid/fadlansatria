@@ -26,6 +26,7 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "calculator",
           "title": "Technicians",
           "description": "Classes for those aspiring to or currently working in technical roles, such as salespeople, accountants, bookkeepers, and administrators.",
           "cta": {
@@ -35,10 +36,12 @@
           }
         },
         {
+          "icon": "briefcase",
           "title": "Managerials",
           "description": "Practical sessions on running teams, meetings, and projects for future leaders and young professionals."
         },
         {
+          "icon": "target",
           "title": "Strategists",
           "description": "A chance for business owners or c-level leaders to "
         }

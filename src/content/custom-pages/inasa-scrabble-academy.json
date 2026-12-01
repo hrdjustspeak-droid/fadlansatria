@@ -26,14 +26,17 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "grid-3x3",
           "title": "Weekly training sessions",
           "description": "Word study, board strategy, and timed games for beginner to advanced players."
         },
         {
+          "icon": "school",
           "title": "School programs",
           "description": "Introductory Scrabble clubs that help schools build English enrichment activities."
         },
         {
+          "icon": "trophy",
           "title": "Tournament preparation",
           "description": "Coaching and practice games for regional and national competitions."
         }

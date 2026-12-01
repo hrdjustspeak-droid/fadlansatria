@@ -26,14 +26,17 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "presentation",
           "title": "Knowledge-sharing events",
           "description": "Talks and panels with practitioners on branding, digital marketing, and sales."
         },
         {
+          "icon": "network",
           "title": "Networking meetups",
           "description": "Regular gatherings that connect marketers, business owners, and students."
         },
         {
+          "icon": "store",
           "title": "Support for local businesses",
           "description": "Sessions that help small businesses apply practical marketing."
         }

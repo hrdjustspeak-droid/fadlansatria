@@ -10,6 +10,8 @@ const MAPS = '^https://(www\\.|maps\\.)?google\\.[a-z.]+/maps(/embed)?\\?.+';
 const SLUG = '^[a-z0-9]+(-[a-z0-9]+)*$';
 const HEX = '^#[0-9a-fA-F]{6}$';
 
+import { CONTENT_ICONS } from './icons.mjs';
+
 // ---------- helper field ----------
 const opts = (pairs) => pairs.map(([value, label]) => ({ label, value }));
 const string = (name, label, hint, o = {}) => ({ name, label, widget: 'string', hint, required: o.required ?? true, ...(o.max && { maxlength: o.max }), ...(o.pattern && { pattern: o.pattern }), ...(o.type && { type: o.type }), ...(o.default !== undefined && { default: o.default }) });
@@ -202,7 +204,7 @@ export const sectionTypes = [
       optString('eyebrow', 'Teks kecil di atas judul', 'Maks. 40 karakter', { max: 40 }),
       optString('title', 'Judul', 'Maks. 80 karakter', { max: 80 }),
       text('intro', 'Pengantar', 'Opsional. Maks. 240 karakter', { max: 240, required: false }),
-      list('items', 'Daftar layanan', '', [string('title', 'Nama layanan', 'Maks. 60 karakter', { max: 60 }), text('description', 'Deskripsi', 'Maks. 300 karakter', { max: 300 }), optString('price', 'Harga', 'Opsional. Contoh: "Mulai Rp5 juta". Maks. 40 karakter', { max: 40 }), cta('cta', 'Tombol', 'Opsional.')], { min: 1, required: true, summary: '{{title}}' }),
+      list('items', 'Daftar layanan', '', [select('icon', 'Ikon', CONTENT_ICONS.map(([k, , label]) => [k, label]), undefined, 'Opsional. Kosongkan untuk memakai angka (gaya Daftar bernomor).', false), string('title', 'Nama layanan', 'Maks. 60 karakter', { max: 60 }), text('description', 'Deskripsi', 'Maks. 300 karakter', { max: 300 }), optString('price', 'Harga', 'Opsional. Contoh: "Mulai Rp5 juta". Maks. 40 karakter', { max: 40 }), cta('cta', 'Tombol', 'Opsional.')], { min: 1, required: true, summary: '{{title}}' }),
     ],
   },
   {

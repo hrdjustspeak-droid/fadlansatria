@@ -26,14 +26,17 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "puzzle",
           "title": "Play-based classes",
           "description": "Games, songs, and storytelling for children, grouped by age."
         },
         {
+          "icon": "house",
           "title": "Parent guides",
           "description": "Simple activities parents can do at home to keep English alive between classes."
         },
         {
+          "icon": "sun",
           "title": "Holiday programs",
           "description": "Short themed English camps during school holidays."
         }

@@ -26,18 +26,22 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "mic",
           "title": "Practice-first classes",
           "description": "Small classes where every participant speaks in every session, with structured, specific feedback."
         },
         {
+          "icon": "school",
           "title": "Workshops for schools and campuses",
           "description": "Public speaking and presentation workshops for students, student organizations, and teachers."
         },
         {
+          "icon": "graduation-cap",
           "title": "Interview and scholarship prep",
           "description": "Mock interviews and pitch practice for scholarship, job, and competition candidates."
         },
         {
+          "icon": "laptop",
           "title": "Online speaking circles",
           "description": "Regular online sessions so learners outside Bandar Lampung can keep practicing."
         }

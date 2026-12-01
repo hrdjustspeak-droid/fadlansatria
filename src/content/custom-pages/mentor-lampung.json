@@ -26,14 +26,17 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "compass",
           "title": "Mentor matching",
           "description": "Pairing mentees with volunteer mentors based on goals: scholarships, careers, or entrepreneurship."
         },
         {
+          "icon": "messages-square",
           "title": "Group mentoring sessions",
           "description": "Monthly themed sessions where several mentors answer questions openly."
         },
         {
+          "icon": "file-check",
           "title": "Application reviews",
           "description": "Feedback on essays, CVs, and study plans before deadlines."
         }

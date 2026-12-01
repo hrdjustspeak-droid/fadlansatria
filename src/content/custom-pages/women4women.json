@@ -26,14 +26,17 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "lightbulb",
           "title": "Skills workshops",
           "description": "Practical sessions on communication, digital skills, and personal finance."
         },
         {
+          "icon": "users",
           "title": "Peer mentoring circles",
           "description": "Small groups where women share experience and hold each other accountable."
         },
         {
+          "icon": "trending-up",
           "title": "Entrepreneurship support",
           "description": "Guidance for women starting or growing small businesses."
         }
