@@ -74,12 +74,14 @@ const { data } = Astro.props;
     color: var(--accent);
     font-weight: var(--heading-weight);
   }
-  /* Ikon kegiatan: garis tipis warna aksen di dalam lingkaran bergaris, senada tombol carousel. */
+  /* Ikon kegiatan: "kartu mini" dengan token yang sama dengan .card (sudut, border, bayangan lembut),
+     jadi ikut preset tema apa pun. */
   .svc-icon {
     width: 56px;
     height: 56px;
-    border-radius: 9999px;
-    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    border: var(--card-border);
+    box-shadow: var(--shadow-card);
     background: var(--surface);
     color: var(--accent);
     display: inline-grid;
