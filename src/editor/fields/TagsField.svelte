@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from '../Icon.svelte';
   import { ed } from '../state.svelte';
-  import type { Field } from '../paths';
+  import { editorHint, type Field } from '../paths';
 
   interface Props {
     def: Field;

@@ -316,6 +316,9 @@
           ed.sidebarOpen = true;
         } else if (t.closest('main')) {
           ed.panel = ed.page.kind === 'home' || ed.page.kind === 'projects' ? { kind: 'tabs' } : { kind: 'page' };
+          // Foto About / header halaman bukan section: klik harus membuka panel Pengaturan halaman,
+          // kalau tidak, klik terlihat tidak melakukan apa-apa saat panel tertutup.
+          if (ed.panel.kind === 'page') ed.sidebarOpen = true;
         }
       },
       true,
