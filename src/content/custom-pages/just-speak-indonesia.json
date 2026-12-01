@@ -5,8 +5,8 @@
     "enabled": true,
     "eyebrow": "Project",
     "subtitle": "Public speaking and English communication training that helps people say what they mean, with confidence.",
-    "image": "/uploads/sample/project-1.webp",
-    "imageAlt": "Placeholder photo for Just Speak Indonesia",
+    "image": "/uploads/jsi-banner.webp",
+    "imageAlt": "Students and parents in the audience at the Lampung English Olympiad, Central Plaza Lampung",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -76,21 +76,30 @@
       "title": "In pictures",
       "items": [
         {
-          "image": "/uploads/sample/gallery-1.webp",
-          "alt": "Placeholder photo 1 for Just Speak Indonesia",
-          "caption": "Photo placeholder"
+          "image": "/uploads/jsi-1.webp",
+          "alt": "Fadlan Satria speaking on stage in front of the Lampung English Olympiad 2026 backdrop"
         },
         {
-          "image": "/uploads/sample/gallery-2.webp",
-          "alt": "Placeholder photo 2 for Just Speak Indonesia",
-          "caption": "Photo placeholder"
-        },
-        {
-          "image": "/uploads/sample/gallery-3.webp",
-          "alt": "Placeholder photo 3 for Just Speak Indonesia",
-          "caption": "Photo placeholder"
+          "image": "/uploads/jsi-2.webp",
+          "alt": "Just Speak class participants cheering together, some holding prize boxes"
         }
       ]
+    },
+    {
+      "type": "video",
+      "enabled": true,
+      "variant": "framed",
+      "youtubeUrl": "https://youtu.be/m0--xt-rVCY",
+      "title": "Speaking English with confidence? Why not!",
+      "caption": "Just Speak on why fluent, everyday conversation in English is within reach for anyone who practices."
+    },
+    {
+      "type": "video",
+      "enabled": true,
+      "variant": "framed",
+      "youtubeUrl": "https://youtu.be/k4M-pl6hVU8",
+      "title": "The English Camp by Just Speak",
+      "caption": "A look inside The English Camp, Just Speak's program for learning English the easy, practical way."
     },
     {
       "type": "ctaBanner",

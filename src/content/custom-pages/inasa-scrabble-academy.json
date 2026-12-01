@@ -5,8 +5,8 @@
     "enabled": true,
     "eyebrow": "Project",
     "subtitle": "Using competitive English Scrabble to grow vocabulary, strategy, and sportsmanship.",
-    "image": "/uploads/sample/project-4.webp",
-    "imageAlt": "Placeholder photo for INASA Scrabble Academy",
+    "image": "/uploads/inasa-banner.webp",
+    "imageAlt": "Young players concentrating over Scrabble boards next to an INASA Scrabble Academy banner",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -72,19 +72,16 @@
       "title": "In pictures",
       "items": [
         {
-          "image": "/uploads/sample/gallery-4.webp",
-          "alt": "Placeholder photo 1 for INASA Scrabble Academy",
-          "caption": "Photo placeholder"
+          "image": "/uploads/inasa-1.webp",
+          "alt": "Close-up of a Scrabble board mid-game with players' hands placing tiles"
         },
         {
-          "image": "/uploads/sample/gallery-5.webp",
-          "alt": "Placeholder photo 2 for INASA Scrabble Academy",
-          "caption": "Photo placeholder"
+          "image": "/uploads/inasa-2.webp",
+          "alt": "Children and parents playing Scrabble at tables in a café"
         },
         {
-          "image": "/uploads/sample/gallery-6.webp",
-          "alt": "Placeholder photo 3 for INASA Scrabble Academy",
-          "caption": "Photo placeholder"
+          "image": "/uploads/inasa-3.webp",
+          "alt": "Team in green jerseys on stage under an Anagram Challenge and Inasagram screen"
         }
       ]
     },

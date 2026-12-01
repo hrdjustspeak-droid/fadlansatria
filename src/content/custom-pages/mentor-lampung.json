@@ -5,8 +5,8 @@
     "enabled": true,
     "eyebrow": "Project",
     "subtitle": "Connecting young people in Lampung with mentors who have walked the path before them.",
-    "image": "/uploads/sample/project-3.webp",
-    "imageAlt": "Placeholder photo for Mentor Lampung",
+    "image": "/uploads/mentor-banner.webp",
+    "imageAlt": "Young participants listening attentively during a Mentor Lampung session",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -72,19 +72,12 @@
       "title": "In pictures",
       "items": [
         {
-          "image": "/uploads/sample/gallery-1.webp",
-          "alt": "Placeholder photo 1 for Mentor Lampung",
-          "caption": "Photo placeholder"
+          "image": "/uploads/mentor-1.webp",
+          "alt": "Two speakers with microphones presenting to participants in front of a projector screen"
         },
         {
-          "image": "/uploads/sample/gallery-2.webp",
-          "alt": "Placeholder photo 2 for Mentor Lampung",
-          "caption": "Photo placeholder"
-        },
-        {
-          "image": "/uploads/sample/gallery-3.webp",
-          "alt": "Placeholder photo 3 for Mentor Lampung",
-          "caption": "Photo placeholder"
+          "image": "/uploads/mentor-2.webp",
+          "alt": "A mentor answering questions from seated participants"
         }
       ]
     },
