@@ -81,47 +81,58 @@
       "items": [
         {
           "image": "/uploads/bisa-4.webp",
-          "alt": "BISA Academy energizing a large audience at a youth leadership camp"
+          "alt": "BISA Academy energizing a large audience at a youth leadership camp",
+          "caption": "BISA Academy fires up young people to lead with confidence"
         },
         {
           "image": "/uploads/bisa-2.webp",
-          "alt": "BISA Academy teaches small business owners how to manage and grow their organizations"
+          "alt": "BISA Academy teaches small business owners how to manage and grow their organizations",
+          "caption": "BISA Academy teaches people how to manage a business organization"
         },
         {
           "image": "/uploads/bisa-3.webp",
-          "alt": "BISA Academy mentors entrepreneurs one-on-one on product and brand development"
+          "alt": "BISA Academy mentors entrepreneurs one-on-one on product and brand development",
+          "caption": "BISA Academy coaches entrepreneurs one-on-one to sharpen their products and brands"
         },
         {
           "image": "/uploads/bisa-1.webp",
-          "alt": "BISA Academy trains young professionals in creating content for their business"
+          "alt": "BISA Academy trains young professionals in creating content for their business",
+          "caption": "BISA Academy shows professionals how to turn content into business growth"
         },
         {
           "image": "/uploads/bisa-6.webp",
-          "alt": "BISA Academy shares digital strategies with small and medium enterprises"
+          "alt": "BISA Academy shares digital strategies with small and medium enterprises",
+          "caption": "BISA Academy helps small and medium enterprises go digital"
         },
         {
           "image": "/uploads/bisa-10.webp",
-          "alt": "BISA Academy participants after a team development session"
+          "alt": "BISA Academy participants after a team development session",
+          "caption": "BISA Academy builds stronger teams, one session at a time"
         },
         {
           "image": "/uploads/bisa-5.webp",
-          "alt": "BISA Academy speaks to university students about career and business readiness"
+          "alt": "BISA Academy speaks to university students about career and business readiness",
+          "caption": "BISA Academy prepares students for the world of work and business"
         },
         {
           "image": "/uploads/bisa-11.webp",
-          "alt": "BISA Academy participants after a business management class"
+          "alt": "BISA Academy participants after a business management class",
+          "caption": "BISA Academy participants after a business management class"
         },
         {
           "image": "/uploads/bisa-8.webp",
-          "alt": "BISA Academy trains a business partner network on growth and teamwork"
+          "alt": "BISA Academy trains a business partner network on growth and teamwork",
+          "caption": "BISA Academy trains business partners to grow together"
         },
         {
           "image": "/uploads/bisa-7.webp",
-          "alt": "BISA Academy teaches young entrepreneurs how to build influence online"
+          "alt": "BISA Academy teaches young entrepreneurs how to build influence online",
+          "caption": "BISA Academy teaches young entrepreneurs how to build influence online"
         },
         {
           "image": "/uploads/bisa-9.webp",
-          "alt": "BISA Academy at a discussion forum for young entrepreneurs"
+          "alt": "BISA Academy at a discussion forum for young entrepreneurs",
+          "caption": "BISA Academy brings young entrepreneurs together to discuss business"
         }
       ]
     },
