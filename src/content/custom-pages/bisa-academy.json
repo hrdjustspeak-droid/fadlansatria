@@ -5,8 +5,8 @@
     "enabled": true,
     "eyebrow": "Project",
     "subtitle": "A platform empowering SMEs and enterprises across every organizational level: technicians, managers, and strategists.",
-    "image": "/uploads/sample/project-2.webp",
-    "imageAlt": "Placeholder photo for BISA Academy",
+    "image": "/uploads/bisa-banner.webp",
+    "imageAlt": "BISA Academy trainer explaining a business concept on a whiteboard",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -80,19 +80,48 @@
       "title": "In pictures",
       "items": [
         {
-          "image": "/uploads/sample/gallery-4.webp",
-          "alt": "Placeholder photo 1 for BISA Academy",
-          "caption": "Photo placeholder"
+          "image": "/uploads/bisa-4.webp",
+          "alt": "BISA Academy energizing a large audience at a youth leadership camp"
         },
         {
-          "image": "/uploads/sample/gallery-5.webp",
-          "alt": "Placeholder photo 2 for BISA Academy",
-          "caption": "Photo placeholder"
+          "image": "/uploads/bisa-2.webp",
+          "alt": "BISA Academy teaches small business owners how to manage and grow their organizations"
         },
         {
-          "image": "/uploads/sample/gallery-6.webp",
-          "alt": "Placeholder photo 3 for BISA Academy",
-          "caption": "Photo placeholder"
+          "image": "/uploads/bisa-3.webp",
+          "alt": "BISA Academy mentors entrepreneurs one-on-one on product and brand development"
+        },
+        {
+          "image": "/uploads/bisa-1.webp",
+          "alt": "BISA Academy trains young professionals in creating content for their business"
+        },
+        {
+          "image": "/uploads/bisa-6.webp",
+          "alt": "BISA Academy shares digital strategies with small and medium enterprises"
+        },
+        {
+          "image": "/uploads/bisa-10.webp",
+          "alt": "BISA Academy participants after a team development session"
+        },
+        {
+          "image": "/uploads/bisa-5.webp",
+          "alt": "BISA Academy speaks to university students about career and business readiness"
+        },
+        {
+          "image": "/uploads/bisa-11.webp",
+          "alt": "BISA Academy participants after a business management class"
+        },
+        {
+          "image": "/uploads/bisa-8.webp",
+          "alt": "BISA Academy trains a business partner network on growth and teamwork"
+        },
+        {
+          "image": "/uploads/bisa-7.webp",
+          "alt": "BISA Academy teaches young entrepreneurs how to build influence online"
+        },
+        {
+          "image": "/uploads/bisa-9.webp",
+          "alt": "BISA Academy at a discussion forum for young entrepreneurs"
         }
       ]
     },
