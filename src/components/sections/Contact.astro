@@ -18,16 +18,25 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : undefined;
 const split = data.variant === 'split';
 const formId = `kontak-${index}`;
 const t = await getStrings(Astro.locals);
+
+// Penerima form: Netlify Forms (build di Netlify / lokal), atau Web3Forms bila access key diisi
+// (dipakai di Cloudflare Pages). Di Cloudflare tanpa key, form disembunyikan; email & WhatsApp tetap ada.
+// Access key Web3Forms memang dirancang untuk ditaruh di HTML publik.
+const w3fKey = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
+const onCloudflare = !!process.env.CF_PAGES;
+const formMode: 'netlify' | 'web3forms' | 'none' = w3fKey ? 'web3forms' : onCloudflare ? 'none' : 'netlify';
+const showForm = data.showForm && formMode !== 'none';
+const thanksUrl = new URL(`${Astro.url.pathname}?terkirim=1#kontak`, Astro.site ?? Astro.url).href;
 ---
 
 <section class="section" id={anchor ? 'kontak' : undefined} aria-labelledby={`${formId}-title`}>
-  <div class:list={['container-x grid gap-10', split && data.showForm ? 'md:grid-cols-12 md:gap-16' : 'max-w-3xl']}>
-    <div class:list={[split && data.showForm ? 'md:col-span-5' : 'text-center']} data-reveal>
+  <div class:list={['container-x grid gap-10', split && showForm ? 'md:grid-cols-12 md:gap-16' : 'max-w-3xl']}>
+    <div class:list={[split && showForm ? 'md:col-span-5' : 'text-center']} data-reveal>
       <h2 class="h2" id={`${formId}-title`} {...ed(l, 'title')}>{data.title}</h2>
       {data.text && <p class="lead mt-5" {...ed(l, 'text')}>{data.text}</p>}
       {
         data.showDirect && (
-          <ul class:list={['mt-8 flex flex-col gap-4', !(split && data.showForm) && 'items-center']} role="list">
+          <ul class:list={['mt-8 flex flex-col gap-4', !(split && showForm) && 'items-center']} role="list">
             <li class="flex flex-wrap items-center gap-3">
               <a class="link text-[length:var(--fs-lead)] font-semibold" href={`mailto:${site.email}`}>
                 {site.email}
@@ -49,7 +58,7 @@ const t = await getStrings(Astro.locals);
     </div>
 
     {
-      data.showForm && (
+      showForm && (
         <div class:list={[split ? 'md:col-span-7' : '']} data-reveal>
           <p class="form-success card mb-6 p-6 font-semibold" role="status" hidden>
             {t.formThanks}
@@ -57,17 +66,29 @@ const t = await getStrings(Astro.locals);
           <form
             name="kontak"
             method="POST"
-            action={`${Astro.url.pathname}?terkirim=1#kontak`}
-            data-netlify="true"
-            netlify-honeypot="bot-field"
+            action={formMode === 'web3forms' ? 'https://api.web3forms.com/submit' : `${Astro.url.pathname}?terkirim=1#kontak`}
+            data-netlify={formMode === 'netlify' ? 'true' : undefined}
+            netlify-honeypot={formMode === 'netlify' ? 'bot-field' : undefined}
             class="card grid gap-5 p-6 md:p-10"
           >
-            <input type="hidden" name="form-name" value="kontak" />
-            <p class="hidden">
-              <label>
-                {t.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" />
-              </label>
-            </p>
+            {formMode === 'web3forms' ? (
+              <>
+                <input type="hidden" name="access_key" value={w3fKey} />
+                <input type="hidden" name="subject" value={`Pesan baru dari situs ${site.ownerName}`} />
+                <input type="hidden" name="from_name" value={site.ownerName} />
+                <input type="hidden" name="redirect" value={thanksUrl} />
+                <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+              </>
+            ) : (
+              <>
+                <input type="hidden" name="form-name" value="kontak" />
+                <p class="hidden">
+                  <label>
+                    {t.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" />
+                  </label>
+                </p>
+              </>
+            )}
             <div class="grid gap-5 sm:grid-cols-2">
               <div class="grid gap-2">
                 <label for={`${formId}-name`} class="font-semibold">

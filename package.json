@@ -15,7 +15,8 @@
     "cms:config": "node scripts/cms-config.mjs",
     "samples": "node scripts/generate-samples.mjs",
     "astro": "astro",
-    "example": "node scripts/use-example.mjs"
+    "example": "node scripts/use-example.mjs",
+    "build:cf": "astro build && node scripts/cf-postbuild.mjs"
   },
   "dependencies": {
     "@astrojs/netlify": "^8.2.14",
