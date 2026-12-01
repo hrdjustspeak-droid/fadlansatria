@@ -72,7 +72,7 @@
     {
       "type": "gallery",
       "enabled": true,
-      "variant": "grid",
+      "variant": "carousel",
       "title": "In pictures",
       "items": [
         {

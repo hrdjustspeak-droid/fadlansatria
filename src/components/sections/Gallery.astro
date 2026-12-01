@@ -1,6 +1,7 @@
 ---
 import type { Section } from '../../lib/schemas';
 import Img from '../ui/Img.astro';
+import Icon from '../ui/Icon.astro';
 import { cdnUrl } from '../../lib/image';
 
 import { ed } from '../../lib/edit';
@@ -12,36 +13,210 @@ interface Props {
 const l = Astro.locals;
 const { data, group = 'galeri' } = Astro.props;
 const masonry = data.variant === 'masonry';
+const carousel = data.variant === 'carousel';
+// Berputar otomatis tanpa ujung hanya bila fotonya cukup banyak; dengan 2–4 foto,
+// pengulangan terlihat seperti kekurangan konten, jadi carousel cukup bisa digeser.
+const LOOP_MIN = 5;
+const loop = carousel && data.items.length >= LOOP_MIN;
 const t = await getStrings(Astro.locals);
+const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
 ---
 
 <section class="section">
   <div class="container-x">
-    {data.title && <h2 class="h2 mb-10 md:mb-14" data-reveal {...ed(l, 'title')}>{data.title}</h2>}
-    <ul class:list={[masonry ? 'columns-1 gap-6 sm:columns-2 lg:columns-3' : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3']} role="list">
+    <div class:list={[carousel && 'flex items-end justify-between gap-6', 'mb-10 md:mb-14']}>
+      {data.title && <h2 class="h2" data-reveal {...ed(l, 'title')}>{data.title}</h2>}
       {
-        data.items.map((g, i) => (
-          <li class:list={[masonry && 'mb-6 break-inside-avoid']} data-reveal>
-            <figure>
-              <button
-                type="button"
-                class="gallery-btn block w-full overflow-hidden rounded-[var(--radius)]"
-                data-lightbox={group}
-                data-src={cdnUrl(g.image, 2000, undefined, 75, Astro.locals)}
-                data-alt={g.alt}
-                data-caption={g.caption ?? ''}
-                aria-label={`${t.enlarge}: ${g.alt}`}
-              >
-                <Img src={g.image} alt={g.alt} ratio={masonry ? undefined : 4 / 3} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-              </button>
-              {g.caption && <figcaption class="meta mt-2" {...ed(l, `items.${i}.caption`)}>{g.caption}</figcaption>}
-            </figure>
-          </li>
-        ))
+        carousel && data.items.length > 1 && (
+          <div class="flex shrink-0 gap-3" data-gal-controls>
+            <button type="button" class="gal-btn" data-dir="-1" aria-label={t.prevImage}><Icon name="chevron-left" /></button>
+            <button type="button" class="gal-btn" data-dir="1" aria-label={t.nextImage}><Icon name="chevron-right" /></button>
+          </div>
+        )
       }
-    </ul>
+    </div>
+
+    {
+      carousel ? (
+        <div class="gal-viewport" data-reveal>
+          <ul class:list={['gal-track', loop && 'is-loop']} role="list" tabindex="0" aria-label={t.galleryHint} data-gal-track data-loop={loop ? '1' : undefined}>
+            {[...data.items, ...(loop ? data.items : [])].map((g, k) => {
+              const i = k % data.items.length;
+              const clone = k >= data.items.length;
+              return (
+                <li aria-hidden={clone ? 'true' : undefined} data-gal-clone={clone ? String(i) : undefined}>
+                  <figure>
+                    <button
+                      type="button"
+                      class="gallery-btn block w-full overflow-hidden rounded-[var(--radius)]"
+                      tabindex={clone ? -1 : undefined}
+                      data-lightbox={clone ? undefined : group}
+                      data-src={cdnUrl(g.image, 2000, undefined, 75, Astro.locals)}
+                      data-alt={g.alt}
+                      data-caption={g.caption ?? ''}
+                      aria-label={`${t.enlarge}: ${g.alt}`}
+                    >
+                      <Img src={g.image} alt={clone ? '' : g.alt} ratio={4 / 3} sizes={sizes} />
+                    </button>
+                    {g.caption && (
+                      <figcaption class="meta mt-2" {...(clone ? {} : ed(l, `items.${i}.caption`))}>
+                        {g.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : (
+        <ul class:list={[masonry ? 'columns-1 gap-6 sm:columns-2 lg:columns-3' : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3']} role="list">
+          {data.items.map((g, i) => (
+            <li class:list={[masonry && 'mb-6 break-inside-avoid']} data-reveal>
+              <figure>
+                <button
+                  type="button"
+                  class="gallery-btn block w-full overflow-hidden rounded-[var(--radius)]"
+                  data-lightbox={group}
+                  data-src={cdnUrl(g.image, 2000, undefined, 75, Astro.locals)}
+                  data-alt={g.alt}
+                  data-caption={g.caption ?? ''}
+                  aria-label={`${t.enlarge}: ${g.alt}`}
+                >
+                  <Img src={g.image} alt={g.alt} ratio={masonry ? undefined : 4 / 3} sizes={sizes} />
+                </button>
+                {g.caption && (
+                  <figcaption class="meta mt-2" {...ed(l, `items.${i}.caption`)}>
+                    {g.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </section>
+
+<script>
+  // Carousel galeri: geser bebas (swipe/trackpad/keyboard), tombol panah, dan, bila
+  // data-loop, berputar pelan tanpa ujung. Salinan foto (aria-hidden) ditempel di belakang;
+  // begitu set pertama habis digulir, posisi dilompatkan kembali sejauh satu set
+  // sehingga tidak terlihat sambungannya.
+  type Teardown = () => void;
+  let cleanups: Teardown[] = [];
+
+  function initGalleries() {
+    const motion = document.documentElement.dataset.motion ?? 'full';
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const autoplayAllowed = motion !== 'off' && !reduced;
+
+    document.querySelectorAll<HTMLElement>('[data-gal-track]:not([data-ready])').forEach((track) => {
+      track.dataset.ready = '1';
+      const section = track.closest('section')!;
+      const loop = track.dataset.loop === '1';
+      const originals = [...track.children].filter((li) => !(li as HTMLElement).dataset.galClone) as HTMLElement[];
+      const step = () => (originals[0]?.offsetWidth ?? 300) + parseFloat(getComputedStyle(track).columnGap || '24');
+      const setWidth = () => (loop && originals.length ? originals.length * step() : 0);
+
+      // Lompat sejauh satu set bila sudah melewati batas, supaya putaran tidak ada ujungnya.
+      // Batasnya tidak simetris (>= w + 1 dan < 1) agar hasil lompatan tidak langsung
+      // memicu lompatan balik.
+      const wrap = () => {
+        const w = setWidth();
+        if (!w) return;
+        if (track.scrollLeft >= w + 1) track.scrollLeft -= w;
+        else if (track.scrollLeft < 1) track.scrollLeft += w;
+      };
+
+      // Klik salinan = klik foto aslinya, sehingga lightbox menghitung foto tanpa duplikat.
+      track.addEventListener('click', (e) => {
+        const li = (e.target as HTMLElement).closest<HTMLElement>('[data-gal-clone]');
+        if (!li) return;
+        e.preventDefault();
+        originals[Number(li.dataset.galClone)]?.querySelector<HTMLElement>('[data-lightbox]')?.click();
+      });
+
+      // Tombol panah hanya tampil bila ada yang bisa digeser (mis. 2 foto di layar lebar muat semua).
+      const controls = section.querySelector<HTMLElement>('[data-gal-controls]');
+      if (controls) {
+        const sync = () => (controls.hidden = track.scrollWidth <= track.clientWidth + 1);
+        const ro = new ResizeObserver(sync);
+        ro.observe(track);
+        sync();
+        cleanups.push(() => ro.disconnect());
+      }
+
+      section.querySelectorAll<HTMLButtonElement>('[data-gal-controls] button').forEach((b) =>
+        b.addEventListener('click', () => {
+          pauseFor(4000);
+          const d = Number(b.dataset.dir) * step();
+          // Lompat dulu bila tujuan akan melewati batas set, supaya animasi geser
+          // tidak terpotong oleh lompatan di tengah jalan.
+          const w = setWidth();
+          if (w) {
+            if (track.scrollLeft + d >= w + 1) track.scrollLeft -= w;
+            else if (track.scrollLeft + d < 1) track.scrollLeft += w;
+          }
+          track.scrollBy({ left: d, behavior: 'smooth' });
+        }),
+      );
+
+      // Mulai dari foto pertama; geser ke kiri di posisi 0 ditangani tombol panah (wrap dulu).
+      if (loop) track.addEventListener('scroll', wrap, { passive: true });
+
+      // ---- putar otomatis ----
+      let hovering = false;
+      let visible = false;
+      let pausedUntil = 0;
+      let raf = 0;
+      let last = 0;
+      let carry = 0;
+      const SPEED = 30; // px per detik, cukup pelan untuk dibaca
+      const pauseFor = (ms: number) => (pausedUntil = performance.now() + ms);
+      const lightboxOpen = () => (document.getElementById('lightbox') as HTMLDialogElement | null)?.open;
+
+      const frame = (now: number) => {
+        raf = requestAnimationFrame(frame);
+        const dt = last ? Math.min(now - last, 64) : 0;
+        last = now;
+        if (hovering || !visible || now < pausedUntil || document.hidden || lightboxOpen()) return;
+        if (track.contains(document.activeElement)) return;
+        carry += (SPEED * dt) / 1000;
+        const px = Math.floor(carry);
+        if (px >= 1) {
+          carry -= px;
+          track.scrollLeft += px;
+        }
+      };
+
+      if (loop && autoplayAllowed) {
+        track.classList.add('is-auto');
+        const enter = () => (hovering = true);
+        const leave = () => ((hovering = false), (last = 0));
+        const touch = () => pauseFor(5000);
+        track.addEventListener('pointerenter', enter);
+        track.addEventListener('pointerleave', leave);
+        track.addEventListener('touchstart', touch, { passive: true });
+        track.addEventListener('wheel', touch, { passive: true });
+        const io = new IntersectionObserver(([en]) => ((visible = en.isIntersecting), (last = 0)));
+        io.observe(track);
+        raf = requestAnimationFrame(frame);
+        cleanups.push(() => {
+          cancelAnimationFrame(raf);
+          io.disconnect();
+        });
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', initGalleries);
+  document.addEventListener('astro:before-swap', () => {
+    cleanups.forEach((f) => f());
+    cleanups = [];
+  });
+</script>
 
 <style>
   .gallery-btn {
@@ -52,5 +227,50 @@ const t = await getStrings(Astro.locals);
   }
   .gallery-btn:hover :global(img) {
     transform: scale(1.03);
+  }
+
+  .gal-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 460px);
+    column-gap: 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 4px 16px 8px;
+    margin: -4px -16px 0;
+  }
+  .gal-track::-webkit-scrollbar {
+    display: none;
+  }
+  .gal-track > li {
+    scroll-snap-align: start;
+  }
+  /* Putaran tanpa ujung: snap dimatikan supaya geser pelan tidak ditarik balik ke foto terdekat. */
+  .gal-track.is-loop {
+    scroll-snap-type: none;
+  }
+  .gal-track:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .gal-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .gal-btn:hover {
+    background: var(--text);
+    color: var(--bg);
   }
 </style>

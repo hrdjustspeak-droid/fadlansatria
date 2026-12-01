@@ -175,7 +175,7 @@ export const sectionSchemas = {
   gallery: z.object({
     type: z.literal('gallery'),
     ...base,
-    variant: z.enum(['grid', 'masonry']).default('grid'),
+    variant: z.enum(['grid', 'masonry', 'carousel']).default('grid'),
     title: optText(80),
     items: z.array(z.object({ image, alt: text(160), caption: optText(160) })).min(1),
   }),

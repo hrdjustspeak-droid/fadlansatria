@@ -220,7 +220,15 @@ export const sectionTypes = [
     label: 'Galeri',
     summary: '{{title}}',
     fields: [
-      ...base([['grid', 'Grid rapi (rasio 4:3)'], ['masonry', 'Masonry (rasio asli tiap gambar)']], 'grid', 'Tata letak galeri. Gambar bisa diklik untuk diperbesar.'),
+      ...base(
+        [
+          ['grid', 'Grid rapi (rasio 4:3)'],
+          ['masonry', 'Masonry (rasio asli tiap gambar)'],
+          ['carousel', 'Carousel: geser ke samping, berputar otomatis bila ada 5 foto atau lebih'],
+        ],
+        'grid',
+        'Tata letak galeri. Gambar bisa diklik untuk diperbesar.',
+      ),
       optString('title', 'Judul', 'Maks. 80 karakter', { max: 80 }),
       list('items', 'Gambar', '', [image('image', 'Gambar', ''), string('alt', 'Deskripsi gambar (alt)', 'Jelaskan isi gambar. Maks. 160 karakter', { max: 160 }), optString('caption', 'Keterangan', 'Opsional. Maks. 160 karakter', { max: 160 })], { min: 1, required: true, summary: '{{alt}}' }),
     ],
