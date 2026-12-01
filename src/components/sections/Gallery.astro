@@ -260,22 +260,45 @@ const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
+  /* Tombol panah = kartu mini bulat: token .card (border, bayangan lembut); hover menebalkan
+     bayangan lewat ::after (seperti .card), bukan membalik warna. */
   .gal-btn {
+    position: relative;
+    isolation: isolate;
     width: 48px;
     height: 48px;
     border-radius: 9999px;
-    border: 1px solid var(--border);
-    color: var(--text);
+    border: var(--card-border);
+    box-shadow: var(--shadow-card);
+    color: var(--accent);
     background: var(--surface);
     display: grid;
     place-items: center;
     cursor: pointer;
-    transition:
-      background-color 0.2s,
-      color 0.2s;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gal-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--shadow-card-hover);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
   }
   .gal-btn:hover {
-    background: var(--text);
-    color: var(--bg);
+    transform: translateY(-1px);
+  }
+  .gal-btn:hover::after {
+    opacity: 1;
+  }
+  .gal-btn:active {
+    transform: translateY(0);
+  }
+  .gal-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 </style>
