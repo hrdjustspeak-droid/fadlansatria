@@ -73,15 +73,18 @@
       "items": [
         {
           "image": "/uploads/inasa-1.webp",
-          "alt": "Close-up of a Scrabble board mid-game with players' hands placing tiles"
+          "alt": "Close-up of a Scrabble board mid-game with players' hands placing tiles",
+          "caption": "Tiles Battle: INASA's monthly Scrabble sparring session, open to the public."
         },
         {
           "image": "/uploads/inasa-2.webp",
-          "alt": "Children and parents playing Scrabble at tables in a café"
+          "alt": "Children and parents playing Scrabble at tables in a café during Tiles Battle",
+          "caption": "Anyone can join, so kids, parents, and seasoned players share the same tables."
         },
         {
           "image": "/uploads/inasa-3.webp",
-          "alt": "Team in green jerseys on stage under an Anagram Challenge and Inasagram screen"
+          "alt": "Team in green jerseys on stage under an Anagram Challenge and Inasagram screen",
+          "caption": "The INASA team on stage at one of the Tiles Battle editions."
         }
       ]
     },

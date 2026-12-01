@@ -77,11 +77,13 @@
       "items": [
         {
           "image": "/uploads/jsi-1.webp",
-          "alt": "Fadlan Satria speaking on stage in front of the Lampung English Olympiad 2026 backdrop"
+          "alt": "Fadlan Satria speaking on stage in front of the Lampung English Olympiad 2026 backdrop",
+          "caption": "On stage at the Lampung English Olympiad 2026, Central Plaza Lampung."
         },
         {
           "image": "/uploads/jsi-2.webp",
-          "alt": "Just Speak class participants cheering together, some holding prize boxes"
+          "alt": "Just Speak tutors cheering together after a capacity-building session, some holding prize boxes",
+          "caption": "Great tutors make great learners: a capacity-building session for the Just Speak tutor team."
         }
       ]
     },

@@ -73,11 +73,13 @@
       "items": [
         {
           "image": "/uploads/mentor-1.webp",
-          "alt": "Two speakers with microphones presenting to participants in front of a projector screen"
+          "alt": "Fadlan Satria and Indra presenting with microphones in front of a projector screen",
+          "caption": "Fadlan and Indra coaching Lampung residents in public speaking."
         },
         {
           "image": "/uploads/mentor-2.webp",
-          "alt": "A mentor answering questions from seated participants"
+          "alt": "A mentor answering questions from seated participants",
+          "caption": "Open Q&A: participants bring their own questions and get direct, practical answers."
         }
       ]
     },
