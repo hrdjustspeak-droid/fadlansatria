@@ -78,6 +78,8 @@ export const sectionSchemas = {
     serviceColumns: z.array(z.object({ label: optText(24), title: text(40), description: text(90) })).max(3, 'Maks. 3 kolom').default([]),
     // --- showcase ---
     focusX: z.number().int().min(0).max(100).default(70),
+    // Layar HP jauh lebih sempit, jadi titik yang sama sering memotong subjek; kosong = ikut focusX.
+    focusXMobile: z.number().int().min(0).max(100).optional(),
     heroVideoUrl: opt(z.string().regex(YOUTUBE_PATTERN, 'Harus link YouTube')),
     // --- cutout ---
     cutoutImage: opt(image),

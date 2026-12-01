@@ -10,6 +10,7 @@
       "image": "/uploads/hero-fadlan-nlq9.webp",
       "imageAlt": "Fadlan Satria in a navy suit, smiling",
       "focusX": 75,
+      "focusXMobile": 90,
       "primaryCta": {
         "label": "Get to know me",
         "linkType": "builtin",

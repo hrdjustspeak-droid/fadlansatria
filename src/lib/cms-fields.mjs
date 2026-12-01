@@ -106,6 +106,7 @@ export const sectionTypes = [
         { max: 3, summary: '{{title}}' },
       ),
       number('focusX', 'Titik fokus foto (horizontal)', 'Hanya dipakai varian Showcase. 0 = kiri, 100 = kanan.', { min: 0, max: 100, default: 70, required: false }),
+      number('focusXMobile', 'Titik fokus foto di HP', 'Hanya dipakai varian Showcase. Layar HP sempit, jadi biasanya perlu angka lebih besar bila orangnya di kanan foto. Kosongkan untuk ikut titik fokus di atas.', { min: 0, max: 100, required: false }),
       optString('heroVideoUrl', 'Link video hero', 'Hanya dipakai varian Showcase. Link YouTube untuk tombol "Tonton Video".', { pattern: [YOUTUBE, 'Harus link YouTube'] }),
       image('cutoutImage', 'Foto Cutout', 'Hanya dipakai varian Cutout. Pakai foto tanpa latar (PNG transparan). Bisa dibuat gratis lewat fitur hapus latar di Canva atau remove.bg. Potong rapat di sekitar subjek supaya kepala menimpa nama.', false),
       text('intro', 'Intro singkat', 'Hanya dipakai varian Cutout. Maks. 120 karakter', { max: 120, required: false }),
