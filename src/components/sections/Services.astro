@@ -40,9 +40,10 @@ const { data } = Astro.props;
       ) : (
         <ol class="divider-t" role="list">
           {data.items.map((s, i) => (
-            <li class="divider-b grid gap-4 py-8 md:grid-cols-12 md:gap-8" data-reveal>
+            <li class:list={['divider-b grid gap-4 py-8 md:grid-cols-12 md:gap-8', s.icon && 'md:items-center']} data-reveal>
               {s.icon ? (
-                <span class="md:col-span-2" aria-hidden="true">
+                /* Baris berikon: judul & deskripsi rata tengah vertikal terhadap ikon (desktop). */
+                <span class="flex md:col-span-2" aria-hidden="true">
                   <span class="svc-icon">
                     <ContentIcon name={s.icon} />
                   </span>
