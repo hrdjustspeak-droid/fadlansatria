@@ -339,9 +339,11 @@
   .edge-strong {
     --edge: var(--edge-strong);
   }
+  /* Bingkai foto = token kartu (sudut, border, bayangan lembut), supaya foto & kartu satu bahasa. */
   .edge-frame {
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    border: var(--card-border);
+    box-shadow: var(--shadow-card);
     overflow: hidden;
   }
   .edge-vignette img,

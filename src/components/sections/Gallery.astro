@@ -48,7 +48,7 @@ const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px
                   <figure>
                     <button
                       type="button"
-                      class="gallery-btn block w-full overflow-hidden rounded-[var(--radius)]"
+                      class="gallery-btn block w-full overflow-hidden"
                       tabindex={clone ? -1 : undefined}
                       data-lightbox={clone ? undefined : group}
                       data-src={cdnUrl(g.image, 2000, undefined, 75, Astro.locals)}
@@ -76,7 +76,7 @@ const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px
               <figure>
                 <button
                   type="button"
-                  class="gallery-btn block w-full overflow-hidden rounded-[var(--radius)]"
+                  class="gallery-btn block w-full overflow-hidden"
                   data-lightbox={group}
                   data-src={cdnUrl(g.image, 2000, undefined, 75, Astro.locals)}
                   data-alt={g.alt}
@@ -219,8 +219,12 @@ const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px
 </script>
 
 <style>
+  /* Foto galeri = token kartu (sudut, border, bayangan lembut). */
   .gallery-btn {
     cursor: zoom-in;
+    border-radius: var(--radius-card);
+    border: var(--card-border);
+    box-shadow: var(--shadow-card);
   }
   .gallery-btn :global(img) {
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -238,8 +242,9 @@ const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    padding: 4px 16px 8px;
-    margin: -4px -16px 0;
+    /* Ruang ekstra di bawah supaya bayangan foto tidak terpotong oleh area gulir. */
+    padding: 8px 16px 28px;
+    margin: -8px -16px -20px;
   }
   .gal-track::-webkit-scrollbar {
     display: none;

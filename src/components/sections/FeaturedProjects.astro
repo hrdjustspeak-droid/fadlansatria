@@ -58,7 +58,7 @@ const t = await getStrings(Astro.locals);
           {list.map((p) => (
             <li class="project-row divider-b group relative" data-reveal>
               <a href={`/projects/${p.id}`} class="grid grid-cols-[96px_1fr] items-center gap-5 py-6 no-underline sm:grid-cols-[1fr_auto] md:py-8">
-                <div class="overflow-hidden rounded-[var(--radius)] sm:hidden">
+                <div class="overflow-hidden rounded-[var(--radius-card)] sm:hidden">
                   <Img src={p.data.cover} alt="" ratio={4 / 3} sizes="96px" />
                 </div>
                 <div>
