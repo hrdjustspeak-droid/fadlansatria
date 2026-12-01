@@ -256,6 +256,54 @@
     transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
+  /*
+   * Kontrol kecil (tombol ikon, chip) bergaya kartu: token yang sama dengan .card,
+   * hover menebalkan bayangan lewat ::after. Dipakai SEMUA tombol ikon bulat & chip
+   * (galeri, lightbox, testimoni, video, salin email, sosial) supaya satu bahasa.
+   */
+  .soft-control {
+    position: relative;
+    isolation: isolate;
+    background: var(--surface);
+    border: var(--card-border);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .soft-control::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--shadow-card-hover);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .soft-control:hover {
+    transform: translateY(-1px);
+  }
+  .soft-control:hover::after {
+    opacity: 1;
+  }
+  .soft-control:active {
+    transform: translateY(0);
+  }
+  .soft-control:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  /* Tombol ikon bulat: ikon warna aksen. */
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+  }
   .card-media {
     overflow: hidden;
     border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;

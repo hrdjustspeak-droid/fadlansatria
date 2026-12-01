@@ -29,8 +29,8 @@ const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px
       {
         carousel && data.items.length > 1 && (
           <div class="flex shrink-0 gap-3" data-gal-controls>
-            <button type="button" class="gal-btn" data-dir="-1" aria-label={t.prevImage}><Icon name="chevron-left" /></button>
-            <button type="button" class="gal-btn" data-dir="1" aria-label={t.nextImage}><Icon name="chevron-right" /></button>
+            <button type="button" class="soft-control icon-btn" data-dir="-1" aria-label={t.prevImage}><Icon name="chevron-left" /></button>
+            <button type="button" class="soft-control icon-btn" data-dir="1" aria-label={t.nextImage}><Icon name="chevron-right" /></button>
           </div>
         )
       }
@@ -259,46 +259,5 @@ const sizes = carousel ? '(min-width: 1024px) 460px, 82vw' : '(min-width: 1024px
   .gal-track:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
-  }
-  /* Tombol panah = kartu mini bulat: token .card (border, bayangan lembut); hover menebalkan
-     bayangan lewat ::after (seperti .card), bukan membalik warna. */
-  .gal-btn {
-    position: relative;
-    isolation: isolate;
-    width: 48px;
-    height: 48px;
-    border-radius: 9999px;
-    border: var(--card-border);
-    box-shadow: var(--shadow-card);
-    color: var(--accent);
-    background: var(--surface);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .gal-btn::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    box-shadow: var(--shadow-card-hover);
-    opacity: 0;
-    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-  .gal-btn:hover {
-    transform: translateY(-1px);
-  }
-  .gal-btn:hover::after {
-    opacity: 1;
-  }
-  .gal-btn:active {
-    transform: translateY(0);
-  }
-  .gal-btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
   }
 </style>

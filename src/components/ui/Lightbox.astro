@@ -13,9 +13,9 @@ const t = await getStrings(Astro.locals);
       <figcaption class="lb-caption meta"></figcaption>
     </figure>
     <p class="lb-count meta" aria-live="polite"></p>
-    <button type="button" class="lb-btn lb-close" data-lb="close" aria-label={t.closeGallery}><Icon name="x" /></button>
-    <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label={t.prevImage}><Icon name="chevron-left" /></button>
-    <button type="button" class="lb-btn lb-next" data-lb="next" aria-label={t.nextImage}><Icon name="chevron-right" /></button>
+    <button type="button" class="soft-control icon-btn lb-btn lb-close" data-lb="close" aria-label={t.closeGallery}><Icon name="x" /></button>
+    <button type="button" class="soft-control icon-btn lb-btn lb-prev" data-lb="prev" aria-label={t.prevImage}><Icon name="chevron-left" /></button>
+    <button type="button" class="soft-control icon-btn lb-btn lb-next" data-lb="next" aria-label={t.nextImage}><Icon name="chevron-right" /></button>
   </div>
 </dialog>
 
@@ -112,22 +112,9 @@ const t = await getStrings(Astro.locals);
     top: 24px;
     left: 24px;
   }
+  /* Gaya tombol dari .soft-control .icon-btn (global.css); di sini hanya posisinya. */
   .lb-btn {
     position: absolute;
-    width: 48px;
-    height: 48px;
-    border-radius: 9999px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-  }
-  .lb-btn:hover {
-    background: var(--text);
-    color: var(--bg);
   }
   .lb-close {
     top: 12px;

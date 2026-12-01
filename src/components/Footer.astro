@@ -44,7 +44,7 @@ const waDisplay = site.whatsapp ? `+${site.whatsapp.slice(0, 2)} ${site.whatsapp
           <ul class="mt-6 flex flex-wrap gap-2" role="list" aria-label={t.socials}>
             {site.socials.map((s) => (
               <li>
-                <a href={s.url} class="badge social" target="_blank" rel="noopener me">
+                <a href={s.url} class="badge soft-control social" target="_blank" rel="noopener me">
                   {s.platform} <Arrow dir="ne" />
                 </a>
               </li>
@@ -97,16 +97,9 @@ const waDisplay = site.whatsapp ? `+${site.whatsapp.slice(0, 2)} ${site.whatsapp
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  /* Gaya chip dari .soft-control (global.css). */
   .social {
     min-height: 40px;
     text-decoration: none;
-    background: var(--bg);
-    transition:
-      background-color 0.2s,
-      color 0.2s;
-  }
-  .social:hover {
-    background: var(--text);
-    color: var(--bg);
   }
 </style>

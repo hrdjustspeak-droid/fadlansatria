@@ -17,7 +17,7 @@ const t = await getStrings(Astro.locals);
 ---
 
 <dialog class="video-modal" id={id} aria-label={`Video: ${title}`} data-yt-id={yt.id} data-yt-params={params.toString()} data-yt-title={title}>
-  <button type="button" class="vm-close" data-vm-close aria-label={t.closeVideo}>
+  <button type="button" class="soft-control icon-btn vm-close" data-vm-close aria-label={t.closeVideo}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
   </button>
   <div class="vm-frame" data-vm-frame></div>
@@ -73,18 +73,10 @@ const t = await getStrings(Astro.locals);
     border-radius: 16px;
     overflow: hidden;
   }
+  /* Gaya tombol dari .soft-control .icon-btn (global.css); di sini hanya posisinya. */
   .vm-close {
     position: absolute;
     right: 0;
-    top: -56px;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 9999px;
-    border: 1px solid rgb(255 255 255 / 0.3);
-    background: rgb(0 0 0 / 0.4);
-    color: #fff;
-    cursor: pointer;
+    top: -60px;
   }
 </style>

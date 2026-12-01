@@ -41,7 +41,7 @@ const thanksUrl = new URL(`${Astro.url.pathname}?terkirim=1#kontak`, Astro.site 
               <a class="link text-[length:var(--fs-lead)] font-semibold" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
-              <button type="button" class="copy-btn" data-copy={site.email} data-copied={t.copied} data-failed={t.copyFailed} data-idle={t.copyEmail}>
+              <button type="button" class="soft-control copy-btn" data-copy={site.email} data-copied={t.copied} data-failed={t.copyFailed} data-idle={t.copyEmail}>
                 <span data-label>{t.copyEmail}</span>
               </button>
             </li>
@@ -141,23 +141,13 @@ const thanksUrl = new URL(`${Astro.url.pathname}?terkirim=1#kontak`, Astro.site 
 </script>
 
 <style>
+  /* Gaya chip dari .soft-control (global.css); di sini hanya ukuran & tipografi. */
   .copy-btn {
     min-height: 40px;
     padding: 6px 14px;
     border-radius: 9999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
     font-size: var(--fs-small);
     font-weight: 600;
-    cursor: pointer;
-    transition:
-      background-color 0.2s,
-      color 0.2s;
-  }
-  .copy-btn:hover {
-    background: var(--text);
-    color: var(--bg);
   }
   textarea.field {
     resize: vertical;
