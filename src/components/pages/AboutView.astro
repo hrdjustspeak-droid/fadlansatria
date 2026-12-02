@@ -7,7 +7,7 @@ import Markdown from '../ui/Markdown.astro';
 import { ed } from '../../lib/edit';
 import { getStrings } from '../../lib/i18n';
 import { getSite } from '../../lib/content';
-import Arrow from '../ui/Arrow.astro';
+import SocialIcons from '../ui/SocialIcons.astro';
 
 interface Props {
   about: CollectionEntry<'about'>['data'];
@@ -27,19 +27,7 @@ const site = await getSite(Astro.locals);
       <div class="md:col-span-7">
         <h1 class="h1 text-[clamp(2.25rem,1.5rem+3vw,4.5rem)]" data-hero-line {...ed(l, 'page.headline')}>{about.headline}</h1>
         <Markdown content={about.bio} class="lead mt-8 max-w-none" />
-        {
-          site.socials.length > 0 && (
-            <ul class="mt-8 flex flex-wrap gap-2" role="list" aria-label={t.socials} data-reveal>
-              {site.socials.map((s) => (
-                <li>
-                  <a href={s.url} class="badge soft-control about-social" target="_blank" rel="noopener me">
-                    {s.platform} <Arrow dir="ne" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        {site.socials.length > 0 && <SocialIcons items={site.socials.map((x) => ({ kind: x.platform, href: x.url, label: x.platform }))} ariaLabel={t.socials} class="mt-8" />}
 
         {
           about.experience.length > 0 && (
@@ -79,10 +67,6 @@ const site = await getSite(Astro.locals);
 </BaseLayout>
 
 <style>
-  .about-social {
-    min-height: 40px;
-    text-decoration: none;
-  }
   .timeline {
     border-left: 2px solid var(--divider);
   }

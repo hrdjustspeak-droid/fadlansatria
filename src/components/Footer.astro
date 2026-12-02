@@ -1,11 +1,16 @@
 ---
-import Arrow from './ui/Arrow.astro';
+import SocialIcons, { type SocialItem } from './ui/SocialIcons.astro';
 import { getNavigation, getSite, isExternal } from '../lib/content';
 import { getStrings } from '../lib/i18n';
 
 const l = Astro.locals;
 const [site, nav, t] = await Promise.all([getSite(l), getNavigation(l), getStrings(l)]);
 const year = new Date().getFullYear();
+const contactIcons: SocialItem[] = [
+  { kind: 'Email', href: `mailto:${site.email}`, label: t.emailChip },
+  ...(site.whatsapp ? [{ kind: 'WhatsApp' as const, href: `https://wa.me/${site.whatsapp}`, label: t.whatsappChip }] : []),
+  ...site.socials.map((x) => ({ kind: x.platform, href: x.url, label: x.platform })),
+];
 ---
 
 <footer class="site-footer mt-auto">
@@ -19,30 +24,8 @@ const year = new Date().getFullYear();
     <div class="md:col-span-4">
       <h2 class="meta mb-3 font-semibold">{t.contact}</h2>
       {site.address && <address class="meta not-italic">{site.address}</address>}
-      {/* Email & WhatsApp tampil sebagai chip seperti tautan sosial (alamat email & nomor tidak dipajang). */}
-      <ul class="mt-6 flex flex-wrap gap-2" role="list" aria-label={t.contact}>
-        <li>
-          <a href={`mailto:${site.email}`} class="badge soft-control social">
-            {t.emailChip} <Arrow dir="ne" />
-          </a>
-        </li>
-        {
-          site.whatsapp && (
-            <li>
-              <a href={`https://wa.me/${site.whatsapp}`} class="badge soft-control social" target="_blank" rel="noopener">
-                {t.whatsappChip} <Arrow dir="ne" />
-              </a>
-            </li>
-          )
-        }
-        {site.socials.map((s) => (
-          <li>
-            <a href={s.url} class="badge soft-control social" target="_blank" rel="noopener me">
-              {s.platform} <Arrow dir="ne" />
-            </a>
-          </li>
-        ))}
-      </ul>
+      {/* Email, WhatsApp & sosial media sebagai tombol ikon bulat (alamat email & nomor tidak dipajang). */}
+      <SocialIcons items={contactIcons} ariaLabel={t.contact} class="mt-6" />
     </div>
 
     {
@@ -87,10 +70,5 @@ const year = new Date().getFullYear();
   .footer-link:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
-  }
-  /* Gaya chip dari .soft-control (global.css). */
-  .social {
-    min-height: 40px;
-    text-decoration: none;
   }
 </style>
