@@ -4,6 +4,7 @@
 // jadi simbol "in" digambar di sini. Email memakai ikon amplop Lucide.
 import { siBehance, siDribbble, siGithub, siInstagram, siTiktok, siWhatsapp, siX, siYoutube } from 'simple-icons';
 import { Mail } from 'lucide-static';
+import { getStrings } from '../../lib/i18n';
 
 export interface SocialItem {
   kind: 'Email' | 'WhatsApp' | 'LinkedIn' | 'Instagram' | 'Behance' | 'Dribbble' | 'GitHub' | 'YouTube' | 'TikTok' | 'X';
@@ -16,6 +17,7 @@ interface Props {
   class?: string;
 }
 const { items, ariaLabel, class: cls } = Astro.props;
+const t = await getStrings(Astro.locals);
 
 const LINKEDIN =
   'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z';
@@ -39,8 +41,18 @@ const mailSvg = Mail.replace(/width="24"/, 'width="20"').replace(/height="24"/, 
     items.map((it) => {
       const ext = /^https?:/.test(it.href);
       return (
-        <li>
-          <a href={it.href} class="soft-control icon-btn social-ic" aria-label={it.label} title={it.label} target={ext ? '_blank' : undefined} rel={ext ? 'noopener me' : undefined}>
+        <li class="relative">
+          {/* Email: mailto saja sering tidak berbuat apa-apa (tanpa aplikasi email default), jadi klik juga menyalin alamatnya. */}
+          <a
+            href={it.href}
+            class="soft-control icon-btn social-ic"
+            aria-label={it.label}
+            title={it.label}
+            target={ext ? '_blank' : undefined}
+            rel={ext ? 'noopener me' : undefined}
+            data-copy-email={it.kind === 'Email' ? it.href.replace(/^mailto:/, '') : undefined}
+            data-copied={it.kind === 'Email' ? t.copied : undefined}
+          >
             {it.kind === 'Email' ? (
               <Fragment set:html={mailSvg} />
             ) : (
@@ -55,7 +67,45 @@ const mailSvg = Mail.replace(/width="24"/, 'width="20"').replace(/height="24"/, 
   }
 </ul>
 
+<script>
+  function initEmailCopy() {
+    document.querySelectorAll<HTMLAnchorElement>('[data-copy-email]:not([data-ready])').forEach((a) => {
+      a.dataset.ready = '1';
+      a.addEventListener('click', async () => {
+        // Tidak preventDefault: mailto tetap dicoba (berhasil di HP/aplikasi email), alamat juga disalin.
+        try {
+          await navigator.clipboard.writeText(a.dataset.copyEmail!);
+        } catch {
+          return;
+        }
+        const tip = document.createElement('span');
+        tip.className = 'copy-tip';
+        tip.setAttribute('role', 'status');
+        tip.textContent = a.dataset.copied!;
+        a.parentElement!.append(tip);
+        setTimeout(() => tip.remove(), 1800);
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initEmailCopy);
+</script>
+
 <style>
+  /* Label kecil "Copied" di atas ikon email. Dibuat lewat JS, jadi perlu :global. */
+  :global(.copy-tip) {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    translate: -50% 0;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.75rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
   .social-ic {
     width: 44px;
     height: 44px;
