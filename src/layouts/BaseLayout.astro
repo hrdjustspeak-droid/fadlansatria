@@ -35,6 +35,15 @@ const og = absolute(ogImage || site.seo.ogImage, Astro.site);
 const headingFont = PRESET_FONTS[theme.preset].heading.url;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const t = await getStrings(Astro.locals);
+// Peta displacement Liquid Glass (lihat filter #glass-lens): kanal merah = geser horizontal, hijau = vertikal; 128 = netral.
+const lensRamp = (dir: 'x' | 'y', ch: 'r' | 'g', edge: number) => {
+  const c = (v: number) => (ch === 'r' ? `rgb(${v},0,0)` : `rgb(0,${v},0)`);
+  const xy = dir === 'x' ? "x2='1' y2='0'" : "x2='0' y2='1'";
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'><linearGradient id='g' ${xy}><stop offset='0' stop-color='${c(0)}'/><stop offset='${edge}' stop-color='${c(128)}'/><stop offset='${1 - edge}' stop-color='${c(128)}'/><stop offset='1' stop-color='${c(255)}'/></linearGradient><rect width='1' height='1' fill='url(#g)'/></svg>`)}`;
+};
+const lensScript = `(()=>{const d=navigator.userAgentData;const ok=!!(d&&d.brands.some((b)=>b.brand==='Chromium'));const set=()=>ok&&document.documentElement.classList.add('lens');set();document.addEventListener('astro:after-swap',set)})()`;
+const lensMapX = lensRamp('x', 'r', 0.1);
+const lensMapY = lensRamp('y', 'g', 0.2);
 ---
 
 <!doctype html>
@@ -66,6 +75,8 @@ const t = await getStrings(Astro.locals);
     <style set:html={css}></style>
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     {!preview && <ClientRouter fallback="swap" />}
+    {/* Lensing kaca hanya di Chromium (backdrop-filter: url() belum didukung Safari/Firefox). */}
+    <script is:inline set:html={lensScript} />
   </head>
   <body>
     <a href="#main" class="skip-link">{t.skip}</a>
@@ -75,6 +86,15 @@ const t = await getStrings(Astro.locals);
     </main>
     <Footer />
     <Lightbox />
+    {/* Peta pembiasan Liquid Glass: tepi kaca mengambil piksel sedikit ke dalam, tengahnya netral. */}
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="glass-lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feImage href={lensMapX} preserveAspectRatio="none" result="mx" />
+        <feImage href={lensMapY} preserveAspectRatio="none" result="my" />
+        <feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="-36" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
     {
       preview && (
         <style is:inline>{`.pb-hidden-section{margin:0;padding:12px 24px;font:500 13px/1.4 system-ui,sans-serif;color:var(--muted);background:repeating-linear-gradient(45deg,transparent 0 8px,color-mix(in srgb,var(--text) 5%,transparent) 8px 16px);border-block:1px dashed var(--border)}`}</style>

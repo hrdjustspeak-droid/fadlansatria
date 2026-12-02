@@ -548,7 +548,12 @@
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-highlight);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+  }
+  /* Lensing (pembiasan di tepi kaca) lewat filter SVG #glass-lens di BaseLayout.
+     backdrop-filter: url() hanya jalan di Chromium; kelas .lens dipasang lewat deteksi browser. */
+  .lens .glass {
+    backdrop-filter: url(#glass-lens) var(--glass-blur);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .glass {

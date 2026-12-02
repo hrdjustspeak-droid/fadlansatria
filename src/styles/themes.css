@@ -10,10 +10,16 @@
   --scrim: 0 0 0;
 
   /* Kaca (navbar glass-center & panel Showcase). Selalu dipakai di atas skema gelap lokal. */
-  --glass-bg: rgb(255 255 255 / 0.06);
-  --glass-blur: blur(16px) saturate(140%);
-  --glass-border: rgb(255 255 255 / 0.14);
-  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  /* Gaya Liquid Glass (Apple, WWDC25): bening dengan blur tipis + warna diperkuat, kilau di tepi
+     (specular rim: terang di atas/kiri, redup di bawah/kanan), sedikit bayangan kedalaman.
+     Rata-rata tint tetap ~0.06 karena glassScrim() di lib/color.ts menghitung kontras dengan tint itu. */
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.04));
+  --glass-blur: blur(10px) saturate(180%);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-highlight:
+    inset 0 1px 0 rgb(255 255 255 / 0.32), inset 1px 0 0 rgb(255 255 255 / 0.12), inset -1px 0 0 rgb(255 255 255 / 0.05),
+    inset 0 -1px 0 rgb(255 255 255 / 0.08), inset 0 0 24px rgb(255 255 255 / 0.05);
+  --glass-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
   --glass-radius: 20px;
 
   /* Intensitas tepi gambar: posisi awal gradien mask (Bagian 9). */
