@@ -4,7 +4,7 @@
   "pageHeader": {
     "enabled": true,
     "eyebrow": "Project",
-    "subtitle": "An English-focused preschool for children aged 2 to 5.",
+    "subtitle": "An English-focused preschool for children aged 3 to 6.",
     "image": "/uploads/sample/project-5.webp",
     "imageAlt": "Placeholder photo for Bloomly English for Kids",
     "imageEdge": "frame",
@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "Many parents want their children to speak English from an early age, but they don't know how to teach it at home.\n\nBloomly is a preschool for children aged 2 to 5 where English is the main focus. Fadlan Satria and Nala Rahmawati founded it."
+      "body": "Many parents want their children to speak English from an early age, but they don't know how to teach it at home.\n\nBloomly is a preschool for children aged 3 to 6 where English is the main focus. Fadlan Satria and Nala Rahmawati founded it."
     },
     {
       "type": "services",
@@ -68,7 +68,7 @@
     }
   ],
   "seo": {
-    "description": "An English-focused preschool for children aged 2 to 5.",
+    "description": "An English-focused preschool for children aged 3 to 6.",
     "ogImage": "",
     "noindex": false
   },
