@@ -160,14 +160,14 @@
         "url": "https://wa.me/6281377587711"
       },
       "secondaryButton": {
-        "label": "Visit website",
-        "linkType": "external",
-        "url": "https://justspeak.co.id"
-      },
-      "tertiaryButton": {
         "label": "Our services",
         "linkType": "external",
         "url": "https://katalogjustspeak.site.je"
+      },
+      "tertiaryButton": {
+        "label": "Visit website",
+        "linkType": "external",
+        "url": "https://justspeak.co.id"
       }
     }
   ],

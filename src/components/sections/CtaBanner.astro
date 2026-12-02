@@ -11,30 +11,38 @@ const l = Astro.locals;
 const { data } = Astro.props;
 const href = await ctaHref(data.button, 'Banner CTA', Astro.locals);
 const ext = isExternal(href);
-// Tombol bergaris tambahan (kedua & ketiga), masing-masing opsional.
-const extra = await Promise.all(
-  (['secondaryButton', 'tertiaryButton'] as const)
-    .filter((k) => data[k])
-    .map(async (k) => {
-      const h = await ctaHref(data[k]!, 'Banner CTA', Astro.locals);
-      return { key: k, label: data[k]!.label, href: h, ext: isExternal(h) };
-    }),
-);
+// Hierarki: satu tombol utama, maks. satu tombol bergaris (kedua), lalu aksi ketiga hanya link teks kecil
+// supaya tidak ada dua tombol yang bersaing.
+const link = async (k: 'secondaryButton' | 'tertiaryButton') => {
+  const b = data[k];
+  if (!b) return undefined;
+  const h = await ctaHref(b, 'Banner CTA', Astro.locals);
+  return { key: k, label: b.label, href: h, ext: isExternal(h) };
+};
+const second = await link('secondaryButton');
+const third = await link('tertiaryButton');
 ---
 
 <section class="section">
   <div class="container-x">
     <div class="cta-band card flex flex-col items-start gap-8 p-8 md:flex-row md:items-center md:justify-between md:p-16" data-reveal>
       <h2 class="h2 max-w-3xl" {...ed(l, 'headline')}>{data.headline}</h2>
-      <div class="flex shrink-0 flex-wrap gap-3">
+      <div class="flex shrink-0 flex-col items-start gap-4 md:items-end">
+      <div class="flex flex-wrap gap-3">
         <a href={href} class="btn cta-btn" target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
           <span {...ed(l, 'button.label')}>{data.button.label}</span><Arrow dir={ext ? 'ne' : 'e'} />
         </a>
-        {extra.map((b) => (
-          <a href={b.href} class="btn cta-btn-2" target={b.ext ? '_blank' : undefined} rel={b.ext ? 'noopener' : undefined}>
-            <span {...ed(l, `${b.key}.label`)}>{b.label}</span><Arrow dir={b.ext ? 'ne' : 'e'} />
+        {second && (
+          <a href={second.href} class="btn cta-btn-2" target={second.ext ? '_blank' : undefined} rel={second.ext ? 'noopener' : undefined}>
+            <span {...ed(l, 'secondaryButton.label')}>{second.label}</span><Arrow dir={second.ext ? 'ne' : 'e'} />
           </a>
-        ))}
+        )}
+      </div>
+      {third && (
+        <a href={third.href} class="cta-link" target={third.ext ? '_blank' : undefined} rel={third.ext ? 'noopener' : undefined}>
+          <span {...ed(l, 'tertiaryButton.label')}>{third.label}</span> <Arrow dir={third.ext ? 'ne' : 'e'} />
+        </a>
+      )}
       </div>
     </div>
   </div>
@@ -64,6 +72,16 @@ const extra = await Promise.all(
   .cta-btn-2:hover {
     background: var(--accent-contrast);
     color: var(--accent);
+  }
+  .cta-link {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--accent-contrast);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cta-link:hover {
+    text-decoration-thickness: 2px;
   }
   .cta-band :focus-visible {
     outline-color: var(--accent-contrast);
