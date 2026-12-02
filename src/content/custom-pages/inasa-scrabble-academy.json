@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "English vocabulary is often taught as lists to memorise, which bores students quickly. Meanwhile, mind sports that train focus and strategic thinking get little support outside a few clubs.\n\nINASA Scrabble Academy turns English Scrabble into a structured training path, from first game to tournament play."
+      "body": "Few young people in Lampung know that Scrabble can take them abroad, to the World Scrabble Championship and other international tournaments. Parents, meanwhile, struggle to find an activity for their children that is positive and prestigious but still relaxed.\n\nINASA (Indonesia Australia Scrabble Academy) teaches English Scrabble from the first game to tournament play. Players train logic and math from an early age and build their English vocabulary as they go. Fadlan Satria, one of Indonesia's Scrabble grandmasters, founded the academy."
     },
     {
       "type": "services",
@@ -26,47 +26,21 @@
       "title": "Key activities",
       "items": [
         {
-          "icon": "grid-3x3",
-          "title": "Weekly training sessions",
-          "description": "Word study, board strategy, and timed games for beginner to advanced players."
+          "icon": "calendar-days",
+          "title": "Membership practice",
+          "description": "Members join regular practice sessions, much like a gym membership, and play against opponents of every level."
         },
         {
-          "icon": "school",
-          "title": "School programs",
-          "description": "Introductory Scrabble clubs that help schools build English enrichment activities."
+          "icon": "target",
+          "title": "Personal training",
+          "description": "One-on-one coaching that follows each player's level and goals."
         },
         {
           "icon": "trophy",
-          "title": "Tournament preparation",
-          "description": "Coaching and practice games for regional and national competitions."
+          "title": "Regular competitions",
+          "description": "Tiles Battle, a monthly sparring event open to the public, plus other competitions such as Word Clash."
         }
       ]
-    },
-    {
-      "type": "stats",
-      "enabled": true,
-      "variant": "cards",
-      "title": "Key results",
-      "items": [
-        {
-          "value": "200+",
-          "label": "Players trained"
-        },
-        {
-          "value": "15+",
-          "label": "Tournament medals"
-        },
-        {
-          "value": "10",
-          "label": "School partners"
-        }
-      ]
-    },
-    {
-      "type": "richText",
-      "enabled": true,
-      "variant": "narrow",
-      "body": "Players report larger vocabularies and better focus, and the academy has helped grow a friendly, competitive Scrabble community."
     },
     {
       "type": "gallery",
