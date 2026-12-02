@@ -113,9 +113,11 @@ export const sectionSchemas = {
   richText: z.object({
     type: z.literal('richText'),
     ...base,
-    variant: z.enum(['narrow', 'two-column']).default('narrow'),
+    variant: z.enum(['narrow', 'two-column', 'image-left']).default('narrow'),
     title: optText(80),
     body: text(),
+    image: opt(image),
+    imageAlt: optText(160),
   }),
   video: z.object({
     type: z.literal('video'),

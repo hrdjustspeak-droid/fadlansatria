@@ -45,9 +45,11 @@
     {
       "type": "richText",
       "enabled": true,
-      "variant": "narrow",
+      "variant": "image-left",
       "body": "Trainers teach the core material from the first hour, and most of the class goes to practice. Participants bring cases from their own jobs, and the trainer is in the room to give feedback on the spot. By the end, each participant knows what to try at the office the next morning. Follow-up coaching is optional; the class is complete without it.",
-      "title": "How we teach"
+      "title": "How we teach",
+      "image": "/uploads/bisa-2.webp",
+      "imageAlt": "A BISA Academy trainer presenting to a small class seated at tables"
     },
     {
       "type": "gallery",
@@ -59,11 +61,6 @@
           "image": "/uploads/bisa-4.webp",
           "alt": "BISA Academy energizing a large audience at a youth leadership camp",
           "caption": "BISA Academy on stage at a youth camp"
-        },
-        {
-          "image": "/uploads/bisa-2.webp",
-          "alt": "BISA Academy teaches small business owners how to manage and grow their organizations",
-          "caption": "BISA Academy teaches people how to manage a business organization"
         },
         {
           "image": "/uploads/bisa-3.webp",

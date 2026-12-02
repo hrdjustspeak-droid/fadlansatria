@@ -134,9 +134,11 @@ export const sectionTypes = [
     label: 'Teks',
     summary: '{{title}}',
     fields: [
-      ...base([['narrow', 'Sempit: lebar baca nyaman'], ['two-column', 'Dua kolom: judul kiri, isi kanan']], 'narrow', 'Tata letak teks.'),
+      ...base([['narrow', 'Sempit: lebar baca nyaman'], ['two-column', 'Dua kolom: judul kiri, isi kanan'], ['image-left', 'Dengan gambar: gambar kiri, judul & isi kanan']], 'narrow', 'Tata letak teks.'),
       optString('title', 'Judul', 'Opsional. Maks. 80 karakter', { max: 80 }),
       md('body', 'Isi', 'Bisa memakai sub-judul, list, kutipan, gambar, dan link.'),
+      image('image', 'Gambar', 'Hanya dipakai varian Dengan gambar. Rasio 4:3; boleh ambil dari galeri.', false),
+      { ...imageAlt(), hint: 'Hanya dipakai varian Dengan gambar. Jelaskan isi gambar untuk pembaca layar & Google. Maks. 160 karakter' },
     ],
   },
   {
