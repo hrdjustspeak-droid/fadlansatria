@@ -5,8 +5,8 @@
     "enabled": true,
     "eyebrow": "Project",
     "subtitle": "Public speaking and English communication training that helps people say what they mean, with confidence.",
-    "image": "/uploads/jsi-banner.webp",
-    "imageAlt": "Students and parents in the audience at the Lampung English Olympiad, Central Plaza Lampung",
+    "image": "/uploads/jsi-banner-2.webp",
+    "imageAlt": "Fadlan Satria speaking on stage at the Lampung English Olympiad 2026, Central Plaza Lampung",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -98,6 +98,11 @@
           "image": "/uploads/jsi-1.webp",
           "alt": "Fadlan Satria speaking on stage in front of the Lampung English Olympiad 2026 backdrop",
           "caption": "On stage at the Lampung English Olympiad 2026, Central Plaza Lampung."
+        },
+        {
+          "image": "/uploads/jsi-9.webp",
+          "alt": "Young contestants with number tags applauding from their seats",
+          "caption": "Contestants applaud from the audience at the Lampung English Olympiad 2026."
         },
         {
           "image": "/uploads/jsi-3.webp",
