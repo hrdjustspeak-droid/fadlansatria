@@ -90,13 +90,14 @@ const l = Astro.locals;
   .svc-glass .svc-col {
     padding: 8px 24px 8px 32px;
   }
+  /* Siku di dalam kolom (bukan di tepinya), supaya tidak mepet ke border panel di HP. */
+  .svc-glass .svc-col::before {
+    left: 16px;
+    top: 6px;
+  }
   @media (min-width: 768px) {
     .svc-glass .svc-col + .svc-col {
       border-left: 1px solid var(--glass-border);
-    }
-    .svc-glass .svc-col::before {
-      left: 16px;
-      top: 6px;
     }
   }
   /* Mobile: panel kaca jadi carousel scroll-snap, satu kolom per layar */
@@ -112,8 +113,13 @@ const l = Astro.locals;
     .svc-glass::-webkit-scrollbar {
       display: none;
     }
+    /* Tanpa padding samping: slide berikutnya tidak ngintip di tepi kanan panel. */
+    .svc-glass {
+      padding-inline: 0;
+    }
     .svc-glass .svc-col {
       scroll-snap-align: start;
+      padding-inline: 32px 24px;
     }
   }
 </style>
