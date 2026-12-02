@@ -4,7 +4,7 @@
   "pageHeader": {
     "enabled": true,
     "eyebrow": "Non-profit",
-    "subtitle": "Growing the marketing community in Bandar Lampung through the Indonesia Marketing Association.",
+    "subtitle": "The Bandar Lampung chapter of the Indonesia Marketing Association (IMA), the national community of marketing professionals.",
     "image": "/uploads/sample/project-7.webp",
     "imageAlt": "Placeholder photo for IMA Chapter Bandar Lampung",
     "imageEdge": "frame",
@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "Marketers and business owners in Bandar Lampung have few places to learn current practices and meet peers. Most high-quality marketing events happen in Jakarta.\n\nThe IMA chapter brings that knowledge and network closer to home."
+      "body": "Business owners, marketers, and students in Bandar Lampung have few local places to learn current marketing practice and meet people in the field. Small businesses (UMKM) in particular rarely get hands-on marketing help.\n\nThe Indonesia Marketing Association, founded in 1996, brings marketing practitioners together through chapters across the country. The Bandar Lampung chapter does this work locally, and Fadlan Satria serves on its board."
     },
     {
       "type": "services",
@@ -26,51 +26,30 @@
       "title": "Key activities",
       "items": [
         {
-          "icon": "presentation",
-          "title": "Knowledge-sharing events",
-          "description": "Talks and panels with practitioners on branding, digital marketing, and sales."
+          "icon": "school",
+          "title": "IMA Mengajar",
+          "description": "Chapter members share marketing and business knowledge with students."
         },
         {
-          "icon": "network",
-          "title": "Networking meetups",
-          "description": "Regular gatherings that connect marketers, business owners, and students."
+          "icon": "briefcase",
+          "title": "IMA Job Fair",
+          "description": "A job fair that connects job seekers with employers in the region."
         },
         {
           "icon": "store",
-          "title": "Support for local businesses",
-          "description": "Sessions that help small businesses apply practical marketing."
-        }
-      ]
-    },
-    {
-      "type": "stats",
-      "enabled": true,
-      "variant": "cards",
-      "title": "Key results",
-      "items": [
-        {
-          "value": "20+",
-          "label": "Events organized"
+          "title": "Support for small businesses",
+          "description": "Taking part in the IMA UMKM Award, which recognizes small and medium businesses."
         },
         {
-          "value": "1,000+",
-          "label": "Attendees reached"
-        },
-        {
-          "value": "100+",
-          "label": "Active members"
+          "icon": "handshake",
+          "title": "Member gatherings",
+          "description": "Events that connect members with each other, from talks to a game of padel, plus national meetings with IMA chapters from across Indonesia."
         }
       ]
-    },
-    {
-      "type": "richText",
-      "enabled": true,
-      "variant": "narrow",
-      "body": "The chapter has become a meeting point for the local marketing community, with members collaborating beyond events."
     },
     {
       "type": "gallery",
-      "enabled": true,
+      "enabled": false,
       "variant": "carousel",
       "title": "In pictures",
       "items": [
@@ -104,7 +83,7 @@
     }
   ],
   "seo": {
-    "description": "Growing the marketing community in Bandar Lampung through the Indonesia Marketing Association.",
+    "description": "The Bandar Lampung chapter of the Indonesia Marketing Association (IMA), the national community of marketing professionals.",
     "ogImage": "",
     "noindex": false
   },
