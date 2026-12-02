@@ -16,7 +16,7 @@ const items = data.items.map((it) => {
 const cols = ['', '', 'sm:grid-cols-2', 'sm:grid-cols-3', 'sm:grid-cols-2 lg:grid-cols-4'][items.length];
 ---
 
-<section class="section">
+<section class:list={['section', !data.title && 'stats-tight']}>
   <div class="container-x">
     {data.title && <h2 class="h2 mb-10 md:mb-14" data-reveal {...ed(l, 'title')}>{data.title}</h2>}
     <dl class:list={['grid gap-6', cols]}>
@@ -44,6 +44,11 @@ const cols = ['', '', 'sm:grid-cols-2', 'sm:grid-cols-3', 'sm:grid-cols-2 lg:gri
 </section>
 
 <style>
+  /* Angka tanpa judul = pendukung section sebelumnya: dekatkan, jangan dipisah satu jarak section penuh. */
+  :global(.section) + .stats-tight,
+  :global([data-section] + [data-section]) > .stats-tight {
+    margin-top: max(calc(var(--section-y) * -0.6), calc(40px - var(--section-y)));
+  }
   .stat-num {
     font-family: var(--font-heading);
     font-weight: var(--heading-weight);
