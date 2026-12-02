@@ -163,7 +163,7 @@
     },
     {
       "type": "ctaBanner",
-      "enabled": true,
+      "enabled": false,
       "variant": "default",
       "headline": "Want to build a program or partner on training?",
       "button": {
