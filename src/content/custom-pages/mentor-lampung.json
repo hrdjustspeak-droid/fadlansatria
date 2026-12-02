@@ -4,7 +4,7 @@
   "pageHeader": {
     "enabled": true,
     "eyebrow": "Project",
-    "subtitle": "Connecting young people in Lampung with mentors who have walked the path before them.",
+    "subtitle": "A platform that pairs young people in Lampung with mentors, starting with public speaking and communication.",
     "image": "/uploads/mentor-banner.webp",
     "imageAlt": "Young participants listening attentively during a Mentor Lampung session",
     "imageEdge": "frame",
@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "Talented students in Lampung often have the grades but not the guidance. They do not know anyone who has applied for a scholarship abroad, switched careers, or started a business, so they guess, and often give up.\n\nMentor Lampung matches them with mentors who share honest, practical advice."
+      "body": "Plenty of young people in Lampung want a strong career, a voice in their community, or a seat in politics one day. Many of them hold back because they lack confidence and have never learned to speak in public.\n\nFadlan Satria and his co-founder Indra started Mentor Lampung to connect them with mentors who teach public speaking in person."
     },
     {
       "type": "services",
@@ -26,47 +26,16 @@
       "title": "Key activities",
       "items": [
         {
-          "icon": "compass",
-          "title": "Mentor matching",
-          "description": "Pairing mentees with volunteer mentors based on goals: scholarships, careers, or entrepreneurship."
+          "icon": "users",
+          "title": "Large classes",
+          "description": "Public speaking sessions for a full room. Mentors share how they learned to speak in public, and participants take turns practicing in front of the crowd."
         },
         {
           "icon": "messages-square",
-          "title": "Group mentoring sessions",
-          "description": "Monthly themed sessions where several mentors answer questions openly."
-        },
-        {
-          "icon": "file-check",
-          "title": "Application reviews",
-          "description": "Feedback on essays, CVs, and study plans before deadlines."
+          "title": "Intimate classes",
+          "description": "Small groups where each participant gets more time to speak and more direct feedback from the mentors."
         }
       ]
-    },
-    {
-      "type": "stats",
-      "enabled": true,
-      "variant": "cards",
-      "title": "Key results",
-      "items": [
-        {
-          "value": "300+",
-          "label": "Mentees supported"
-        },
-        {
-          "value": "50+",
-          "label": "Volunteer mentors"
-        },
-        {
-          "value": "40+",
-          "label": "Scholarship and job offers"
-        }
-      ]
-    },
-    {
-      "type": "richText",
-      "enabled": true,
-      "variant": "narrow",
-      "body": "The strongest result is a network: mentees who succeed come back as mentors for the next group."
     },
     {
       "type": "gallery",
@@ -77,47 +46,47 @@
         {
           "image": "/uploads/mentor-4.webp",
           "alt": "Two mentors speaking to participants with microphones",
-          "caption": "Mentors share the path they took, from first doubts to real results."
+          "caption": "Mentors share how they learned to speak in public."
         },
         {
           "image": "/uploads/mentor-6.webp",
           "alt": "Two mentees listening closely during a session, one holding a notebook",
-          "caption": "Mentees come with questions and leave with a clear next step."
+          "caption": "Participants take notes during a session."
         },
         {
           "image": "/uploads/mentor-5.webp",
           "alt": "Two mentors seated in front of participants during a discussion",
-          "caption": "Up close and informal: mentors sit with mentees, not above them."
+          "caption": "In the smaller sessions, mentors sit among the participants."
         },
         {
           "image": "/uploads/mentor-7.webp",
           "alt": "A mentor gesturing while speaking in front of a projector screen",
-          "caption": "Mentors from different fields bring different kinds of advice."
+          "caption": "A mentor speaks to the room."
         },
         {
           "image": "/uploads/mentor-8.webp",
           "alt": "Participants laughing while standing in front of the group",
-          "caption": "Speaking up in front of others gets easier with every session."
+          "caption": "Participants practice speaking in front of the group."
         },
         {
           "image": "/uploads/mentor-1.webp",
           "alt": "Fadlan Satria and Indra presenting with microphones in front of a projector screen",
-          "caption": "Fadlan and Indra coaching Lampung residents in public speaking."
+          "caption": "Co-founders Fadlan and Indra coaching Lampung residents in public speaking."
         },
         {
           "image": "/uploads/mentor-9.webp",
           "alt": "A group of participants standing in front of the audience",
-          "caption": "Mentees take the floor to share what they want to achieve."
+          "caption": "A group of participants takes a turn at the front of the room."
         },
         {
           "image": "/uploads/mentor-10.webp",
           "alt": "Two mentors laughing while seated among participants",
-          "caption": "Learning works best in a relaxed, friendly room."
+          "caption": "Mentors and participants share a laugh between exercises."
         },
         {
           "image": "/uploads/mentor-2.webp",
           "alt": "A mentor answering questions from seated participants",
-          "caption": "Open Q&A: participants bring their own questions and get direct, practical answers."
+          "caption": "Open Q&A, where participants ask the mentors their own questions."
         }
       ]
     },
@@ -134,7 +103,7 @@
     }
   ],
   "seo": {
-    "description": "Connecting young people in Lampung with mentors who have walked the path before them.",
+    "description": "A platform that pairs young people in Lampung with mentors, starting with public speaking and communication.",
     "ogImage": "",
     "noindex": false
   },
