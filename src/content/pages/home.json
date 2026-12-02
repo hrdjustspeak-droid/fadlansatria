@@ -185,7 +185,7 @@
       "enabled": true,
       "variant": "split",
       "title": "Let's work together",
-      "text": "Tell me about your school, organization, or idea. I usually reply within a day.",
+      "text": "Tell me about your school, organization, or idea.",
       "showForm": true,
       "showDirect": true
     }
