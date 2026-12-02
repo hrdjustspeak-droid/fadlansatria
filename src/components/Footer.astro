@@ -6,8 +6,6 @@ import { getStrings } from '../lib/i18n';
 const l = Astro.locals;
 const [site, nav, t] = await Promise.all([getSite(l), getNavigation(l), getStrings(l)]);
 const year = new Date().getFullYear();
-// 62812... -> +62 812-...
-const waDisplay = site.whatsapp ? `+${site.whatsapp.slice(0, 2)} ${site.whatsapp.slice(2, 5)}-${site.whatsapp.slice(5, 9)}-${site.whatsapp.slice(9)}` : undefined;
 ---
 
 <footer class="site-footer mt-auto">
@@ -20,38 +18,31 @@ const waDisplay = site.whatsapp ? `+${site.whatsapp.slice(0, 2)} ${site.whatsapp
 
     <div class="md:col-span-4">
       <h2 class="meta mb-3 font-semibold">{t.contact}</h2>
-      <ul class="grid gap-2" role="list">
-        <li><a href={`mailto:${site.email}`} class="link font-semibold">{site.email}</a></li>
+      {site.address && <address class="meta not-italic">{site.address}</address>}
+      {/* Email & WhatsApp tampil sebagai chip seperti tautan sosial (alamat email & nomor tidak dipajang). */}
+      <ul class="mt-6 flex flex-wrap gap-2" role="list" aria-label={t.contact}>
+        <li>
+          <a href={`mailto:${site.email}`} class="badge soft-control social">
+            {t.emailChip} <Arrow dir="ne" />
+          </a>
+        </li>
         {
           site.whatsapp && (
             <li>
-              <a href={`https://wa.me/${site.whatsapp}`} class="link" target="_blank" rel="noopener">
-                WhatsApp {waDisplay}
+              <a href={`https://wa.me/${site.whatsapp}`} class="badge soft-control social" target="_blank" rel="noopener">
+                {t.whatsappChip} <Arrow dir="ne" />
               </a>
             </li>
           )
         }
-        {
-          site.address && (
-            <li>
-              <address class="meta not-italic">{site.address}</address>
-            </li>
-          )
-        }
+        {site.socials.map((s) => (
+          <li>
+            <a href={s.url} class="badge soft-control social" target="_blank" rel="noopener me">
+              {s.platform} <Arrow dir="ne" />
+            </a>
+          </li>
+        ))}
       </ul>
-      {
-        site.socials.length > 0 && (
-          <ul class="mt-6 flex flex-wrap gap-2" role="list" aria-label={t.socials}>
-            {site.socials.map((s) => (
-              <li>
-                <a href={s.url} class="badge soft-control social" target="_blank" rel="noopener me">
-                  {s.platform} <Arrow dir="ne" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
     </div>
 
     {
