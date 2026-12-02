@@ -20,7 +20,7 @@ const { data } = Astro.props;
           <div class="rt-photo">
             <Img src={data.image} alt={data.imageAlt ?? ''} ratio={4 / 3} sizes="(min-width: 768px) 40vw, 100vw" maxWidth={1600} />
           </div>
-          {data.imageCaption && <figcaption class="meta mt-3" {...ed(l, 'imageCaption')}>{data.imageCaption}</figcaption>}
+          {data.imageCaption && <figcaption class="meta mt-3 italic" {...ed(l, 'imageCaption')}>{data.imageCaption}</figcaption>}
         </figure>
         <div class="md:col-span-7">
           {data.title && <h2 class="h2 mb-6" {...ed(l, 'title')}>{data.title}</h2>}
