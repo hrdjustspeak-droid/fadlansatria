@@ -212,6 +212,7 @@ export const sectionSchemas = {
     headline: text(100),
     button: labeledLink,
     secondaryButton: ctaSchema,
+    tertiaryButton: ctaSchema,
   }),
   contact: z.object({
     type: z.literal('contact'),

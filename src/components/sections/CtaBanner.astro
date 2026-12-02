@@ -11,8 +11,15 @@ const l = Astro.locals;
 const { data } = Astro.props;
 const href = await ctaHref(data.button, 'Banner CTA', Astro.locals);
 const ext = isExternal(href);
-const href2 = data.secondaryButton ? await ctaHref(data.secondaryButton, 'Banner CTA', Astro.locals) : undefined;
-const ext2 = href2 ? isExternal(href2) : false;
+// Tombol bergaris tambahan (kedua & ketiga), masing-masing opsional.
+const extra = await Promise.all(
+  (['secondaryButton', 'tertiaryButton'] as const)
+    .filter((k) => data[k])
+    .map(async (k) => {
+      const h = await ctaHref(data[k]!, 'Banner CTA', Astro.locals);
+      return { key: k, label: data[k]!.label, href: h, ext: isExternal(h) };
+    }),
+);
 ---
 
 <section class="section">
@@ -23,11 +30,11 @@ const ext2 = href2 ? isExternal(href2) : false;
         <a href={href} class="btn cta-btn" target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
           <span {...ed(l, 'button.label')}>{data.button.label}</span><Arrow dir={ext ? 'ne' : 'e'} />
         </a>
-        {data.secondaryButton && href2 && (
-          <a href={href2} class="btn cta-btn-2" target={ext2 ? '_blank' : undefined} rel={ext2 ? 'noopener' : undefined}>
-            <span {...ed(l, 'secondaryButton.label')}>{data.secondaryButton.label}</span><Arrow dir={ext2 ? 'ne' : 'e'} />
+        {extra.map((b) => (
+          <a href={b.href} class="btn cta-btn-2" target={b.ext ? '_blank' : undefined} rel={b.ext ? 'noopener' : undefined}>
+            <span {...ed(l, `${b.key}.label`)}>{b.label}</span><Arrow dir={b.ext ? 'ne' : 'e'} />
           </a>
-        )}
+        ))}
       </div>
     </div>
   </div>
