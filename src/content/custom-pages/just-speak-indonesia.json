@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "Many capable young Indonesians lose scholarships, jobs, and promotions not because they lack ideas, but because they freeze when they have to present them, especially in English. Good communication training is usually expensive, theory-heavy, and concentrated in a few big cities.\n\nJust Speak Indonesia exists to make speaking practice **frequent, affordable, and practical**, so confidence is built through repetition rather than lectures."
+      "body": "Many capable young Indonesians lose out on scholarships, jobs, and promotions because they freeze when they have to present their ideas, especially in English. Good communication training is usually expensive, heavy on theory, and found mostly in a few big cities.\n\nFadlan Satria founded Just Speak Indonesia in Bandar Lampung to make speaking practice frequent, affordable, and practical, so learners build confidence by speaking again and again."
     },
     {
       "type": "services",
@@ -27,23 +27,38 @@
       "items": [
         {
           "icon": "mic",
-          "title": "Practice-first classes",
-          "description": "Small classes where every participant speaks in every session, with structured, specific feedback."
+          "title": "Speaking classes",
+          "description": "English for Daily Conversation: three months of group speaking classes, twice a week, for high school students, university students, and adults. Speedy English packs the same practice into the school holidays."
         },
         {
-          "icon": "school",
-          "title": "Workshops for schools and campuses",
-          "description": "Public speaking and presentation workshops for students, student organizations, and teachers."
+          "icon": "target",
+          "title": "English for Specific Purposes",
+          "description": "Private or small-group classes of one to four people, built around one goal: a competition, a pageant, a job interview, or a university entrance test."
         },
         {
           "icon": "graduation-cap",
-          "title": "Interview and scholarship prep",
-          "description": "Mock interviews and pitch practice for scholarship, job, and competition candidates."
+          "title": "Test and scholarship prep",
+          "description": "IELTS preparation, an IELTS speaking club, and a scholarship class for students applying to study in Indonesia or abroad."
+        },
+        {
+          "icon": "tent",
+          "title": "English Camp",
+          "description": "Camps of 1 to 14 days held at the school itself, with three to four class sessions a day."
+        },
+        {
+          "icon": "briefcase",
+          "title": "For schools and companies",
+          "description": "A class program for junior high schools, in-house training for company teams, and interpreters for seminars, meetings, and business visits."
         },
         {
           "icon": "laptop",
-          "title": "Online speaking circles",
-          "description": "Regular online sessions so learners outside Bandar Lampung can keep practicing."
+          "title": "Master Class",
+          "description": "A one-year membership with access to the Just Speak website, live classes, and the national Just Speak community."
+        },
+        {
+          "icon": "sun",
+          "title": "Bloomly English for Kids",
+          "description": "Just Speak's English-focused preschool for children aged 3 to 6."
         }
       ]
     },
@@ -71,7 +86,7 @@
       "type": "richText",
       "enabled": true,
       "variant": "narrow",
-      "body": "Participants consistently report speaking with more structure and less anxiety after a few weeks of practice. Several alumni have gone on to win speech competitions and pass scholarship interviews."
+      "body": "Participants say they speak with more structure and less anxiety after a few weeks of practice, and several alumni have won speech competitions and passed scholarship interviews."
     },
     {
       "type": "gallery",
@@ -117,7 +132,7 @@
         {
           "image": "/uploads/jsi-2.webp",
           "alt": "Just Speak tutors cheering together after a capacity-building session, some holding prize boxes",
-          "caption": "Great tutors make great learners: a capacity-building session for the Just Speak tutor team."
+          "caption": "A capacity-building session for the Just Speak tutor team."
         }
       ]
     },
