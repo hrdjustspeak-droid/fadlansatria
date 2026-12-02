@@ -28,11 +28,11 @@
         },
         {
           "title": "Mentoring",
-          "description": "Guidance for scholarships, careers, and leadership."
+          "description": "Mentoring for public speaking, state academy entrance, and first-time women founders."
         },
         {
           "title": "Community",
-          "description": "Non-profit networks that give back across Lampung."
+          "description": "Professional and alumni groups in Lampung, and a mentorship platform for Southeast Asia."
         }
       ],
       "heroVideoUrl": ""
@@ -42,7 +42,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem I want to solve",
-      "body": "Indonesia has no shortage of talented people. What many of them lack is **access**: to training that is practical rather than theoretical, affordable rather than exclusive, and available outside a few big cities.\n\nWithout it, capable people miss scholarships, jobs, and leadership roles they could have earned. My work is about closing that gap, one program and one community at a time."
+      "body": "Indonesia has plenty of talented people. Many of them lack **access** to training that is practical, affordable, and available outside a few big cities.\n\nWithout it, capable people miss scholarships, jobs, and leadership roles they could have earned. My work is about closing that gap, one program and one community at a time."
     },
     {
       "type": "stats",
@@ -130,7 +130,7 @@
       "type": "services",
       "enabled": true,
       "variant": "cards",
-      "title": "Communities I serve",
+      "title": "Communities I help run",
       "items": [
         {
           "title": "IMA Chapter Bandar Lampung",
