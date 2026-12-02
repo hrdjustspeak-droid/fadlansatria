@@ -4,7 +4,7 @@
   "pageHeader": {
     "enabled": true,
     "eyebrow": "Project",
-    "subtitle": "Leadership and character development for young people preparing to lead their communities.",
+    "subtitle": "End-to-end preparation for high school graduates applying to Indonesia's state service academies, taught by their alumni.",
     "image": "/uploads/sample/project-6.webp",
     "imageAlt": "Placeholder photo for Manggala Academy",
     "imageEdge": "frame",
@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "Organizations, schools, and villages need young leaders, but leadership is usually learned by trial and error, with few chances to practice in a safe environment.\n\nManggala Academy (*manggala* means pioneer or leader) gives emerging leaders structured practice, reflection, and coaching."
+      "body": "Many young Indonesians want a place at a state service academy (*sekolah kedinasan*), such as the police and military academies, STTD, or PKN STAN. These schools lead to a stable career and a chance to serve the country, but the selection is hard and the competition is tight. Few programs prepare applicants for the whole process, from documents and written tests to physical fitness.\n\nManggala Academy takes applicants through every stage. The mentors are alumni of these schools, so they teach from their own experience of the same selection. Fadlan Satria and Faisal founded the academy."
     },
     {
       "type": "services",
@@ -26,51 +26,30 @@
       "title": "Key activities",
       "items": [
         {
-          "icon": "tent",
-          "title": "Leadership camps",
-          "description": "Multi-day programs combining simulations, teamwork challenges, and reflection."
+          "icon": "file-check",
+          "title": "Registration documents",
+          "description": "Help with the documents each school requires, so applicants don't miss a requirement."
         },
         {
-          "icon": "compass",
-          "title": "Organization coaching",
-          "description": "Support for student and youth organizations on planning and team management."
+          "icon": "book-open",
+          "title": "SKD and written tests",
+          "description": "Practice for the basic competency test (SKD) and the other written exams."
         },
         {
-          "icon": "hand-heart",
-          "title": "Community projects",
-          "description": "Participants design and run small projects that solve a real local problem."
+          "icon": "target",
+          "title": "Physical training",
+          "description": "Guided fitness training for the physical tests."
+        },
+        {
+          "icon": "messages-square",
+          "title": "Mental readiness and interviews",
+          "description": "Preparation for the psychological tests and mock interviews with alumni."
         }
       ]
-    },
-    {
-      "type": "stats",
-      "enabled": true,
-      "variant": "cards",
-      "title": "Key results",
-      "items": [
-        {
-          "value": "500+",
-          "label": "Young leaders trained"
-        },
-        {
-          "value": "30+",
-          "label": "Community projects run"
-        },
-        {
-          "value": "18",
-          "label": "Partner organizations"
-        }
-      ]
-    },
-    {
-      "type": "richText",
-      "enabled": true,
-      "variant": "narrow",
-      "body": "Graduates lead student bodies, community programs, and teams with clearer plans and more confidence."
     },
     {
       "type": "gallery",
-      "enabled": true,
+      "enabled": false,
       "variant": "carousel",
       "title": "In pictures",
       "items": [
@@ -104,7 +83,7 @@
     }
   ],
   "seo": {
-    "description": "Leadership and character development for young people preparing to lead their communities.",
+    "description": "End-to-end preparation for high school graduates applying to Indonesia's state service academies, taught by their alumni.",
     "ogImage": "",
     "noindex": false
   },
