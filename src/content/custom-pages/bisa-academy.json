@@ -122,6 +122,11 @@
         "label": "Visit website",
         "linkType": "external",
         "url": "https://bisa-academy.site.je"
+      },
+      "tertiaryButton": {
+        "label": "Follow on Instagram",
+        "linkType": "external",
+        "url": "https://www.instagram.com/bisaacademy.id/"
       }
     }
   ],
