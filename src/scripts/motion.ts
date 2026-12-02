@@ -185,3 +185,18 @@ function teardown() {
 
 document.addEventListener('astro:page-load', setup);
 document.addEventListener('astro:before-swap', teardown);
+
+// "Back to top" (href="#top" ke <html id="top">): opsi anchors Lenis menghitung posisi <html> dan hanya
+// menggeser sedikit, jadi link ini ditangani sendiri. Capture di window supaya jalan sebelum handler Lenis.
+window.addEventListener(
+  'click',
+  (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href="#top"]');
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  },
+  { capture: true },
+);
