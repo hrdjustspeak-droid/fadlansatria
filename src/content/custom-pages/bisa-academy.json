@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "SMEs and enterprises need practical mindset and skill development, yet lack a single, all-in-one solution.\n\nBISA Academy (*bisa* means \"can\" in Indonesian) packages these skills into short, hands-on programs with real practice and one-on-one-s."
+      "body": "SMEs and enterprises need practical mindset and skill development, yet lack a single, all-in-one solution. Most people learn selling, leading a team, or reading a financial report on the job, and pay for every mistake along the way.\n\nBISA Academy (*bisa* means \"can\" in Indonesian) packages these skills into face-to-face classes across three levels, with group sessions and one-on-one coaching."
     },
     {
       "type": "services",
@@ -28,7 +28,7 @@
         {
           "icon": "calculator",
           "title": "Technicians",
-          "description": "Classes for those aspiring to or currently working in technical roles, such as salespeople, accountants, bookkeepers, and administrators.",
+          "description": "Everyday work skills: selling from prospecting to closing, pitching and presenting, basic accounting, business administration, and AI for daily office work. For staff, sales teams, fresh graduates, and hands-on SME owners.",
           "cta": {
             "label": "",
             "linkType": "builtin",
@@ -38,32 +38,12 @@
         {
           "icon": "briefcase",
           "title": "Managerials",
-          "description": "Practical sessions on running teams, meetings, and projects for future leaders and young professionals."
+          "description": "For those starting to lead a team: operations, human resources, finance for decision-making, marketing, and mid-level leadership. For supervisors, new managers, and division heads."
         },
         {
           "icon": "target",
           "title": "Strategists",
-          "description": "Classes for those in strategic positions, such as business owners and C-level leaders, going beyond managerial and technical matters."
-        }
-      ]
-    },
-    {
-      "type": "stats",
-      "enabled": true,
-      "variant": "cards",
-      "title": "Key results",
-      "items": [
-        {
-          "value": "800+",
-          "label": "Program participants"
-        },
-        {
-          "value": "25",
-          "label": "Bootcamp cohorts"
-        },
-        {
-          "value": "4.8/5",
-          "label": "Average participant rating"
+          "description": "Classes for those in strategic positions, such as business owners and C-level leaders, going beyond managerial and technical matters: business fundamentals, advanced leadership, company culture, branding, and one-on-one consultation."
         }
       ]
     },
@@ -71,7 +51,8 @@
       "type": "richText",
       "enabled": true,
       "variant": "narrow",
-      "body": "Alumni use what they practiced right away: updated CVs, stronger interviews, and more confident leadership in their organizations."
+      "body": "Core material is shared from the very start of class, not saved for a paid follow-up. Most of the time goes to practice, using cases from participants' own work, with the trainer in the same room to give feedback on the spot. Participants leave knowing exactly what to try at the office the next morning.",
+      "title": "How we teach"
     },
     {
       "type": "gallery",
