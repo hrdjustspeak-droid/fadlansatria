@@ -211,6 +211,7 @@ export const sectionSchemas = {
     variant: z.enum(['default']).default('default'),
     headline: text(100),
     button: labeledLink,
+    secondaryButton: ctaSchema,
   }),
   contact: z.object({
     type: z.literal('contact'),

@@ -102,6 +102,11 @@
         "label": "Chat on WhatsApp",
         "linkType": "external",
         "url": "https://wa.me/6281377587711"
+      },
+      "secondaryButton": {
+        "label": "Follow on Instagram",
+        "linkType": "external",
+        "url": "https://www.instagram.com/inasascrabble/"
       }
     }
   ],

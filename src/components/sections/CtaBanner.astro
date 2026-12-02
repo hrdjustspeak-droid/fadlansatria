@@ -11,15 +11,24 @@ const l = Astro.locals;
 const { data } = Astro.props;
 const href = await ctaHref(data.button, 'Banner CTA', Astro.locals);
 const ext = isExternal(href);
+const href2 = data.secondaryButton ? await ctaHref(data.secondaryButton, 'Banner CTA', Astro.locals) : undefined;
+const ext2 = href2 ? isExternal(href2) : false;
 ---
 
 <section class="section">
   <div class="container-x">
     <div class="cta-band card flex flex-col items-start gap-8 p-8 md:flex-row md:items-center md:justify-between md:p-16" data-reveal>
       <h2 class="h2 max-w-3xl" {...ed(l, 'headline')}>{data.headline}</h2>
-      <a href={href} class="btn cta-btn shrink-0" target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
-        <span {...ed(l, 'button.label')}>{data.button.label}</span><Arrow dir={ext ? 'ne' : 'e'} />
-      </a>
+      <div class="flex shrink-0 flex-wrap gap-3">
+        <a href={href} class="btn cta-btn" target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
+          <span {...ed(l, 'button.label')}>{data.button.label}</span><Arrow dir={ext ? 'ne' : 'e'} />
+        </a>
+        {data.secondaryButton && href2 && (
+          <a href={href2} class="btn cta-btn-2" target={ext2 ? '_blank' : undefined} rel={ext2 ? 'noopener' : undefined}>
+            <span {...ed(l, 'secondaryButton.label')}>{data.secondaryButton.label}</span><Arrow dir={ext2 ? 'ne' : 'e'} />
+          </a>
+        )}
+      </div>
     </div>
   </div>
 </section>
@@ -38,6 +47,16 @@ const ext = isExternal(href);
   .cta-btn:hover {
     background: transparent;
     color: var(--accent-contrast);
+  }
+  /* Tombol kedua: bergaris dengan warna kontras, terisi saat hover. */
+  .cta-btn-2 {
+    background: transparent;
+    color: var(--accent-contrast);
+    border-color: var(--accent-contrast);
+  }
+  .cta-btn-2:hover {
+    background: var(--accent-contrast);
+    color: var(--accent);
   }
   .cta-band :focus-visible {
     outline-color: var(--accent-contrast);

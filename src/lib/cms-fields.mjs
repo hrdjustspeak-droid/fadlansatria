@@ -259,6 +259,7 @@ export const sectionTypes = [
       ...base([['default', 'Banner berwarna aksen']], 'default', 'Hanya satu gaya.'),
       string('headline', 'Kalimat ajakan', 'Maks. 100 karakter', { max: 100 }),
       object('button', 'Tombol', 'Wajib diisi.', [string('label', 'Teks tombol', 'Maks. 30 karakter', { max: 30 }), ...linkFields()], true),
+      cta('secondaryButton', 'Tombol kedua', 'Opsional, tombol bergaris (mis. Instagram atau website program).'),
     ],
   },
   {

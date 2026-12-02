@@ -158,6 +158,11 @@
         "label": "Chat on WhatsApp",
         "linkType": "external",
         "url": "https://wa.me/6281377587711"
+      },
+      "secondaryButton": {
+        "label": "Visit website",
+        "linkType": "external",
+        "url": "https://justspeak.co.id"
       }
     }
   ],
