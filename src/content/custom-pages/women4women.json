@@ -1,12 +1,12 @@
 {
-  "title": "Women4women",
+  "title": "Women4Women",
   "slug": "women4women",
   "pageHeader": {
     "enabled": true,
-    "eyebrow": "Non-profit",
-    "subtitle": "A community where women support women to learn, earn, and lead.",
+    "eyebrow": "Mentorship platform",
+    "subtitle": "A Southeast Asian mentorship platform that connects first-time women founders with experienced business mentors.",
     "image": "/uploads/sample/project-1.webp",
-    "imageAlt": "Placeholder photo for Women4women",
+    "imageAlt": "Placeholder photo for Women4Women",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "Women often face extra barriers to training and career growth: time, cost, confidence, and access to role models. Programs that fit around their responsibilities are rare.\n\nWomen4women creates practical, supportive spaces for women to build skills together."
+      "body": "Many women in Southeast Asia start their first business without anyone experienced to turn to. Advice over coffee rarely becomes the steady guidance a young business needs.\n\nWomen4Women matches them with business mentors for one-on-one sessions on a digital platform. Sponsors cover the cost, so the platform is currently free to use. Fadlan Satria co-founded it with Stacie Phyo and Sinara Sagn."
     },
     {
       "type": "services",
@@ -26,67 +26,46 @@
       "title": "Key activities",
       "items": [
         {
+          "icon": "compass",
+          "title": "Mentor discovery",
+          "description": "Founders browse mentor profiles and filter by industry, expertise, and language to find the right fit."
+        },
+        {
+          "icon": "video",
+          "title": "One-on-one sessions",
+          "description": "Founders book a session with the mentor they choose and meet over video call."
+        },
+        {
           "icon": "lightbulb",
-          "title": "Skills workshops",
-          "description": "Practical sessions on communication, digital skills, and personal finance."
+          "title": "30+ topics",
+          "description": "Guidance on business strategy, marketing, finance, fundraising, legal matters, leadership, and more."
         },
         {
-          "icon": "users",
-          "title": "Peer mentoring circles",
-          "description": "Small groups where women share experience and hold each other accountable."
-        },
-        {
-          "icon": "trending-up",
-          "title": "Entrepreneurship support",
-          "description": "Guidance for women starting or growing small businesses."
+          "icon": "network",
+          "title": "Mentor network",
+          "description": "Experienced business people across the region sign up as mentors and share what they have learned."
         }
       ]
-    },
-    {
-      "type": "stats",
-      "enabled": true,
-      "variant": "cards",
-      "title": "Key results",
-      "items": [
-        {
-          "value": "400+",
-          "label": "Women in the community"
-        },
-        {
-          "value": "30+",
-          "label": "Workshops held"
-        },
-        {
-          "value": "50+",
-          "label": "Small businesses supported"
-        }
-      ]
-    },
-    {
-      "type": "richText",
-      "enabled": true,
-      "variant": "narrow",
-      "body": "Members leave with new skills and, just as important, a network of women cheering them on."
     },
     {
       "type": "gallery",
-      "enabled": true,
+      "enabled": false,
       "variant": "carousel",
       "title": "In pictures",
       "items": [
         {
           "image": "/uploads/sample/gallery-1.webp",
-          "alt": "Placeholder photo 1 for Women4women",
+          "alt": "Placeholder photo 1 for Women4Women",
           "caption": "Photo placeholder"
         },
         {
           "image": "/uploads/sample/gallery-2.webp",
-          "alt": "Placeholder photo 2 for Women4women",
+          "alt": "Placeholder photo 2 for Women4Women",
           "caption": "Photo placeholder"
         },
         {
           "image": "/uploads/sample/gallery-3.webp",
-          "alt": "Placeholder photo 3 for Women4women",
+          "alt": "Placeholder photo 3 for Women4Women",
           "caption": "Photo placeholder"
         }
       ]
@@ -95,7 +74,7 @@
       "type": "ctaBanner",
       "enabled": true,
       "variant": "default",
-      "headline": "Want to join or support Women4women?",
+      "headline": "Want to join or support Women4Women?",
       "button": {
         "label": "Chat on WhatsApp",
         "linkType": "external",
@@ -104,7 +83,7 @@
     }
   ],
   "seo": {
-    "description": "A community where women support women to learn, earn, and lead.",
+    "description": "A Southeast Asian mentorship platform that connects first-time women founders with experienced business mentors.",
     "ogImage": "",
     "noindex": false
   },

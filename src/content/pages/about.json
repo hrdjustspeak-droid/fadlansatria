@@ -4,7 +4,7 @@
   "imageEdge": "frame",
   "edgeIntensity": "medium",
   "headline": "Hi, I'm Fadlan. I help people grow through practical training",
-  "bio": "I call myself a **human empowerer**: my work is helping people discover what they are capable of, then giving them the practice and support to get there.\n\nBased in Bandar Lampung, I build education programs in public speaking, English, Scrabble, leadership, and mentoring. I studied entrepreneurship at the University of Melbourne on an LPDP scholarship, and I am one of Indonesia's Scrabble grandmasters. Outside my own programs, I serve in non-profit communities, including the Indonesia Marketing Association chapter in Bandar Lampung, Mata Garuda Lampung, and Women4women.\n\nThe thread connecting all of it is simple: good people deserve good training, wherever they live.",
+  "bio": "I call myself a **human empowerer**: my work is helping people discover what they are capable of, then giving them the practice and support to get there.\n\nBased in Bandar Lampung, I build education programs in public speaking, English, Scrabble, leadership, and mentoring. I studied entrepreneurship at the University of Melbourne on an LPDP scholarship, and I am one of Indonesia's Scrabble grandmasters. I serve on the boards of the Indonesia Marketing Association chapter in Bandar Lampung and Mata Garuda Lampung, and I co-founded Women4Women, a mentorship platform for women founders across Southeast Asia.\n\nThe thread connecting all of it is simple: good people deserve good training, wherever they live.",
   "experience": [
     {
       "period": "Ongoing",
@@ -56,9 +56,9 @@
     },
     {
       "period": "Ongoing",
-      "title": "Initiator",
-      "org": "Women4women",
-      "description": "A community where women support women to learn, earn, and lead."
+      "title": "Co-founder",
+      "org": "Women4Women",
+      "description": "A Southeast Asian mentorship platform that connects first-time women founders with experienced business mentors."
     }
   ],
   "skills": [
