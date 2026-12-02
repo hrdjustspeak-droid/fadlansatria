@@ -261,6 +261,13 @@
    * hover menebalkan bayangan lewat ::after. Dipakai SEMUA tombol ikon bulat & chip
    * (galeri, lightbox, testimoni, video, salin email, sosial) supaya satu bahasa.
    */
+  /* Link teks kecil: area sentuh minimal 44px (WCAG 2.5.5) tanpa mengubah tampilannya. */
+  .tap-target {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    min-height: 44px;
+  }
   .soft-control {
     position: relative;
     isolation: isolate;

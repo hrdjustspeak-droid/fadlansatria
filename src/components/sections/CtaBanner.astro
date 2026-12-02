@@ -39,7 +39,7 @@ const third = await link('tertiaryButton');
         )}
       </div>
       {third && (
-        <a href={third.href} class="cta-link" target={third.ext ? '_blank' : undefined} rel={third.ext ? 'noopener' : undefined}>
+        <a href={third.href} class="cta-link tap-target" target={third.ext ? '_blank' : undefined} rel={third.ext ? 'noopener' : undefined}>
           <span {...ed(l, 'tertiaryButton.label')}>{third.label}</span> <Arrow dir={third.ext ? 'ne' : 'e'} />
         </a>
       )}

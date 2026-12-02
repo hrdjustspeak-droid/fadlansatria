@@ -16,14 +16,14 @@ const { data } = Astro.props;
       data.variant === 'wide' ? (
         <>
           <h2 class="h2 mb-8" {...ed(l, 'title')}>{data.title}</h2>
-          <YouTube url={data.youtubeUrl} title={data.title} />
+          <YouTube url={data.youtubeUrl} title={data.title} showTitle={false} />
           {data.caption && <p class="lead mt-4 max-w-2xl" {...ed(l, 'caption')}>{data.caption}</p>}
         </>
       ) : (
         <div class="card mx-auto max-w-4xl p-4 md:p-8">
           <h2 class="h3 mb-2" {...ed(l, 'title')}>{data.title}</h2>
           {data.caption && <p class="meta mb-6" {...ed(l, 'caption')}>{data.caption}</p>}
-          <YouTube url={data.youtubeUrl} title={data.title} />
+          <YouTube url={data.youtubeUrl} title={data.title} showTitle={false} />
         </div>
       )
     }
