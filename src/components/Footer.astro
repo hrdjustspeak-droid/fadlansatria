@@ -11,6 +11,12 @@ const contactIcons: SocialItem[] = [
   ...(site.whatsapp ? [{ kind: 'WhatsApp' as const, href: `https://wa.me/${site.whatsapp}`, label: t.whatsappChip }] : []),
   ...site.socials.map((x) => ({ kind: x.platform, href: x.url, label: x.platform })),
 ];
+// Kolom menu berjudul, diambil dari pengelompokan menu navbar (item yang punya submenu = satu kolom).
+// Item navbar tanpa submenu + link Menu Footer yang belum ada di kolom mana pun masuk kolom "Lainnya/More".
+const groups = nav.main.filter((m) => m.children.length > 0).map((m) => ({ title: m.label, links: m.children }));
+const used = new Set(groups.flatMap((g) => g.links.map((x) => x.href)));
+const more = [...nav.main.filter((m) => m.children.length === 0 && m.href), ...nav.footer].filter((x) => !used.has(x.href) && (used.add(x.href), true));
+if (more.length) groups.push({ title: t.footerMore, links: more.map((x) => ({ label: x.label, href: x.href })) });
 ---
 
 <footer class="site-footer mt-auto">
@@ -21,25 +27,30 @@ const contactIcons: SocialItem[] = [
       {site.cvFile && <a href={site.cvFile} class="btn btn-secondary mt-6 flex w-fit" download>{t.downloadCv}</a>}
     </div>
 
-    <div class="md:col-span-4">
-      <h2 class="meta mb-3 font-semibold">{t.contact}</h2>
+    <div class="md:col-span-3">
+      <h2 class="footer-head">{t.contact}</h2>
       {site.address && <address class="meta not-italic">{site.address}</address>}
       {/* Email, WhatsApp & sosial media sebagai tombol ikon bulat (alamat email & nomor tidak dipajang). */}
       <SocialIcons items={contactIcons} ariaLabel={t.contact} class="mt-6" />
     </div>
 
     {
-      nav.footer.length > 0 && (
-        <nav aria-label={t.footerMenu} class="md:col-span-5">
-          <ul class="footer-menu" role="list">
-            {nav.footer.map((m) => (
-              <li>
-                <a href={m.href} class="footer-link" target={isExternal(m.href) ? '_blank' : undefined} rel={isExternal(m.href) ? 'noopener' : undefined}>
-                  {m.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      groups.length > 0 && (
+        <nav aria-label={t.footerMenu} class="footer-cols md:col-span-6">
+          {groups.map((g) => (
+            <div>
+              <h2 class="footer-head">{g.title}</h2>
+              <ul class="grid gap-1" role="list">
+                {g.links.map((m) => (
+                  <li>
+                    <a href={m.href} class="footer-link" target={isExternal(m.href) ? '_blank' : undefined} rel={isExternal(m.href) ? 'noopener' : undefined}>
+                      {m.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
       )
     }
@@ -56,18 +67,35 @@ const contactIcons: SocialItem[] = [
   .site-footer {
     background: var(--surface);
   }
-  .footer-menu {
+  .footer-cols {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px 24px;
+    gap: 32px 24px;
+  }
+  @media (min-width: 768px) {
+    .footer-cols {
+      grid-template-columns: 1.3fr 1.2fr 0.8fr;
+    }
+  }
+  /* Judul kolom kecil, huruf kapital, seperti footer situs produk. */
+  .footer-head {
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
   }
   .footer-link {
     display: inline-flex;
-    min-height: 40px;
+    min-height: 36px;
+    font-size: var(--fs-small);
+    color: var(--muted);
     align-items: center;
     text-decoration: none;
   }
   .footer-link:hover {
+    color: var(--text);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
