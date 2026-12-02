@@ -4,7 +4,7 @@
   "pageHeader": {
     "enabled": true,
     "eyebrow": "Project",
-    "subtitle": "English for children through play, songs, and stories, so they grow up unafraid of the language.",
+    "subtitle": "An English-focused preschool for children aged 2 to 5.",
     "image": "/uploads/sample/project-5.webp",
     "imageAlt": "Placeholder photo for Bloomly English for Kids",
     "imageEdge": "frame",
@@ -16,7 +16,7 @@
       "enabled": true,
       "variant": "two-column",
       "title": "The problem",
-      "body": "Many children start English with grammar drills and grow up associating it with fear of mistakes. Parents want early English exposure, but good, warm, play-based classes are hard to find and expensive.\n\nBloomly makes the first years of English joyful."
+      "body": "Many parents want their children to speak English from an early age, but they don't know how to teach it at home.\n\nBloomly is a preschool for children aged 2 to 5 where English is the main focus. Fadlan Satria and Nala Rahmawati founded it."
     },
     {
       "type": "services",
@@ -26,51 +26,15 @@
       "title": "Key activities",
       "items": [
         {
-          "icon": "puzzle",
-          "title": "Play-based classes",
-          "description": "Games, songs, and storytelling for children, grouped by age."
-        },
-        {
-          "icon": "house",
-          "title": "Parent guides",
-          "description": "Simple activities parents can do at home to keep English alive between classes."
-        },
-        {
-          "icon": "sun",
-          "title": "Holiday programs",
-          "description": "Short themed English camps during school holidays."
+          "icon": "calendar-days",
+          "title": "Twice-weekly classes",
+          "description": "Children come to class twice a week, so English becomes a regular part of their routine."
         }
       ]
-    },
-    {
-      "type": "stats",
-      "enabled": true,
-      "variant": "cards",
-      "title": "Key results",
-      "items": [
-        {
-          "value": "350+",
-          "label": "Children taught"
-        },
-        {
-          "value": "95%",
-          "label": "Parents who re-enrol"
-        },
-        {
-          "value": "12",
-          "label": "Holiday camps held"
-        }
-      ]
-    },
-    {
-      "type": "richText",
-      "enabled": true,
-      "variant": "narrow",
-      "body": "Children who join Bloomly speak up in English earlier and with less hesitation, which is exactly the habit we want to build."
     },
     {
       "type": "gallery",
-      "enabled": true,
+      "enabled": false,
       "variant": "carousel",
       "title": "In pictures",
       "items": [
@@ -104,7 +68,7 @@
     }
   ],
   "seo": {
-    "description": "English for children through play, songs, and stories, so they grow up unafraid of the language.",
+    "description": "An English-focused preschool for children aged 2 to 5.",
     "ogImage": "",
     "noindex": false
   },
