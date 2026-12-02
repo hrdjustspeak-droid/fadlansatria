@@ -16,9 +16,12 @@ const { data } = Astro.props;
     data.variant === 'image-left' && data.image ? (
       /* Gambar kiri (tepi gaya kartu), judul & isi kanan, rata tengah vertikal: tidak ada ruang kosong canggung. */
       <div class="container-x grid items-center gap-8 md:grid-cols-12 md:gap-12" data-reveal>
-        <div class="rt-photo md:col-span-5">
-          <Img src={data.image} alt={data.imageAlt ?? ''} ratio={4 / 3} sizes="(min-width: 768px) 40vw, 100vw" maxWidth={1600} />
-        </div>
+        <figure class="md:col-span-5">
+          <div class="rt-photo">
+            <Img src={data.image} alt={data.imageAlt ?? ''} ratio={4 / 3} sizes="(min-width: 768px) 40vw, 100vw" maxWidth={1600} />
+          </div>
+          {data.imageCaption && <figcaption class="meta mt-3" {...ed(l, 'imageCaption')}>{data.imageCaption}</figcaption>}
+        </figure>
         <div class="md:col-span-7">
           {data.title && <h2 class="h2 mb-6" {...ed(l, 'title')}>{data.title}</h2>}
           <Markdown content={data.body} />

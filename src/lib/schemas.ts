@@ -118,6 +118,7 @@ export const sectionSchemas = {
     body: text(),
     image: opt(image),
     imageAlt: optText(160),
+    imageCaption: optText(160),
   }),
   video: z.object({
     type: z.literal('video'),

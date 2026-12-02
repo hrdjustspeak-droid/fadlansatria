@@ -139,6 +139,7 @@ export const sectionTypes = [
       md('body', 'Isi', 'Bisa memakai sub-judul, list, kutipan, gambar, dan link.'),
       image('image', 'Gambar', 'Hanya dipakai varian Dengan gambar. Rasio 4:3; boleh ambil dari galeri.', false),
       { ...imageAlt(), hint: 'Hanya dipakai varian Dengan gambar. Jelaskan isi gambar untuk pembaca layar & Google. Maks. 160 karakter' },
+      optString('imageCaption', 'Keterangan gambar', 'Hanya dipakai varian Dengan gambar. Tampil di bawah foto: acara/tempatnya apa. Maks. 160 karakter', { max: 160 }),
     ],
   },
   {
