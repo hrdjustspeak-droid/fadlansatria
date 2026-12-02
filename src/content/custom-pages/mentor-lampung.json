@@ -75,9 +75,44 @@
       "title": "In pictures",
       "items": [
         {
+          "image": "/uploads/mentor-4.webp",
+          "alt": "Two mentors speaking to participants with microphones",
+          "caption": "Mentors share the path they took, from first doubts to real results."
+        },
+        {
+          "image": "/uploads/mentor-6.webp",
+          "alt": "Two mentees listening closely during a session, one holding a notebook",
+          "caption": "Mentees come with questions and leave with a clear next step."
+        },
+        {
+          "image": "/uploads/mentor-5.webp",
+          "alt": "Two mentors seated in front of participants during a discussion",
+          "caption": "Up close and informal: mentors sit with mentees, not above them."
+        },
+        {
+          "image": "/uploads/mentor-7.webp",
+          "alt": "A mentor gesturing while speaking in front of a projector screen",
+          "caption": "Mentors from different fields bring different kinds of advice."
+        },
+        {
+          "image": "/uploads/mentor-8.webp",
+          "alt": "Participants laughing while standing in front of the group",
+          "caption": "Speaking up in front of others gets easier with every session."
+        },
+        {
           "image": "/uploads/mentor-1.webp",
           "alt": "Fadlan Satria and Indra presenting with microphones in front of a projector screen",
           "caption": "Fadlan and Indra coaching Lampung residents in public speaking."
+        },
+        {
+          "image": "/uploads/mentor-9.webp",
+          "alt": "A group of participants standing in front of the audience",
+          "caption": "Mentees take the floor to share what they want to achieve."
+        },
+        {
+          "image": "/uploads/mentor-10.webp",
+          "alt": "Two mentors laughing while seated among participants",
+          "caption": "Learning works best in a relaxed, friendly room."
         },
         {
           "image": "/uploads/mentor-2.webp",
