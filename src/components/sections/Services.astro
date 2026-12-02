@@ -10,6 +10,9 @@ interface Props {
 }
 const l = Astro.locals;
 const { data } = Astro.props;
+// Kartu per baris di desktop: 2 untuk 2/4 item (2x2), 1 untuk 1 item, selain itu 3. Baris terakhir di tengah.
+const n = data.items.length;
+const per = n === 1 ? 1 : n === 2 || n === 4 ? 2 : 3;
 ---
 
 <section class="section">
@@ -17,9 +20,9 @@ const { data } = Astro.props;
     <SectionHeading eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
     {
       data.variant === 'cards' ? (
-        <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3" role="list">
+        <ul class="svc-grid" style={`--per:${per}`} role="list">
           {data.items.map((s, i) => (
-            <li class:list={['card flex flex-col gap-4 p-8', s.cta && 'card-hover']} data-reveal>
+            <li class:list={['svc-card card flex flex-col items-center gap-4 p-8 text-center', s.cta && 'card-hover']} data-reveal>
               {s.icon && (
                 <span class="svc-icon" aria-hidden="true">
                   <ContentIcon name={s.icon} />
@@ -28,7 +31,7 @@ const { data } = Astro.props;
               <h3 class="h3" {...ed(l, `items.${i}.title`)}>{s.title}</h3>
               <p class="text-muted" {...ed(l, `items.${i}.description`)}>{s.description}</p>
               {(s.price || s.cta) && (
-                <div class:list={['mt-auto flex flex-wrap items-center justify-between gap-4', s.price && 'divider-t pt-6']}>
+                <div class:list={['mt-auto flex w-full flex-wrap items-center justify-center gap-4', s.price && 'divider-t pt-6']}>
                   {s.price && <p class="font-semibold" {...ed(l, `items.${i}.price`)}>{s.price}</p>}
                   {/* card-link: seluruh kartu bisa diklik (bukan hanya teks link). */}
                   {s.cta && <CtaLink link={s.cta} editPath={`items.${i}.cta`} variant="link" where="Layanan" class="card-link" />}
@@ -68,6 +71,35 @@ const { data } = Astro.props;
 </section>
 
 <style>
+  .svc-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+  }
+  .svc-card {
+    flex: 0 0 100%;
+  }
+  @media (min-width: 768px) {
+    .svc-card {
+      flex-basis: calc((100% - 32px) / 2);
+    }
+  }
+  @media (min-width: 1024px) {
+    .svc-card {
+      flex-basis: calc((100% - (var(--per) - 1) * 32px) / var(--per));
+      max-width: 640px;
+    }
+  }
+  /* Di dalam kartu: ikon jadi lingkaran berwarna aksen tipis, bukan kartu mini berbayang (kartu di dalam kartu). */
+  .svc-card .svc-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 9999px;
+    border: 0;
+    box-shadow: none;
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  }
   .num {
     font-family: var(--font-heading);
     font-size: clamp(2rem, 1.5rem + 2vw, 3rem);

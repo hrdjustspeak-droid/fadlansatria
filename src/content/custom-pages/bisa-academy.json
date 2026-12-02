@@ -21,19 +21,14 @@
     {
       "type": "services",
       "enabled": true,
-      "variant": "numbered",
+      "variant": "cards",
       "eyebrow": "What we do",
       "title": "Key activities",
       "items": [
         {
           "icon": "calculator",
           "title": "Technicians",
-          "description": "Everyday work skills: selling from prospecting to closing, pitching and presenting, basic accounting, business administration, and AI for daily office work. For staff, sales teams, fresh graduates, and hands-on SME owners.",
-          "cta": {
-            "label": "",
-            "linkType": "builtin",
-            "builtinPage": "home"
-          }
+          "description": "Everyday work skills: selling from prospecting to closing, pitching and presenting, basic accounting, business administration, and AI for daily office work. For staff, sales teams, fresh graduates, and hands-on SME owners."
         },
         {
           "icon": "briefcase",

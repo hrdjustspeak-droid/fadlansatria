@@ -21,7 +21,7 @@
     {
       "type": "services",
       "enabled": true,
-      "variant": "numbered",
+      "variant": "cards",
       "eyebrow": "What we do",
       "title": "Key activities",
       "items": [
