@@ -47,7 +47,7 @@
     {
       "type": "stats",
       "enabled": true,
-      "variant": "inline",
+      "variant": "cards",
       "items": [
         {
           "value": "9",
@@ -59,7 +59,7 @@
         },
         {
           "value": "3",
-          "label": "Non-profit communities"
+          "label": "Communities"
         }
       ]
     },
