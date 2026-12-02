@@ -83,12 +83,6 @@
       ]
     },
     {
-      "type": "richText",
-      "enabled": true,
-      "variant": "narrow",
-      "body": "Participants say they speak with more structure and less anxiety after a few weeks of practice, and several alumni have won speech competitions and passed scholarship interviews."
-    },
-    {
       "type": "gallery",
       "enabled": true,
       "variant": "carousel",
