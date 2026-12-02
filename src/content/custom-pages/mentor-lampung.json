@@ -14,9 +14,11 @@
     {
       "type": "richText",
       "enabled": true,
-      "variant": "two-column",
+      "variant": "image-left",
       "title": "The problem",
-      "body": "Plenty of young people in Lampung want a strong career, a voice in their community, or a seat in politics one day. Many of them hold back because they lack confidence and have never learned to speak in public.\n\nFadlan Satria and Indra founded Mentor Lampung to connect them with mentors who teach public speaking in person."
+      "body": "Plenty of young people in Lampung want a strong career, a voice in their community, or a seat in politics one day. Many of them hold back because they lack confidence and have never learned to speak in public.\n\nFadlan Satria and Indra founded Mentor Lampung to connect them with mentors who teach public speaking in person.",
+      "image": "/uploads/mentor-8.webp",
+      "imageAlt": "Participants laughing while standing in front of the group"
     },
     {
       "type": "services",
@@ -62,11 +64,6 @@
           "image": "/uploads/mentor-7.webp",
           "alt": "A mentor gesturing while speaking in front of a projector screen",
           "caption": "A mentor speaks to the room."
-        },
-        {
-          "image": "/uploads/mentor-8.webp",
-          "alt": "Participants laughing while standing in front of the group",
-          "caption": "Participants practice speaking in front of the group."
         },
         {
           "image": "/uploads/mentor-1.webp",

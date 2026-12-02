@@ -14,9 +14,11 @@
     {
       "type": "richText",
       "enabled": true,
-      "variant": "two-column",
+      "variant": "image-left",
       "title": "The problem",
-      "body": "Few young people in Lampung know that Scrabble can take them abroad, to the World Scrabble Championship and other international tournaments. Parents, meanwhile, struggle to find an activity for their children that is positive and prestigious but still relaxed.\n\nINASA (Indonesia Australia Scrabble Academy) teaches English Scrabble from the first game to tournament play. Players train logic and math from an early age and build their English vocabulary as they go. Fadlan Satria, one of Indonesia's Scrabble grandmasters, founded the academy."
+      "body": "Few young people in Lampung know that Scrabble can take them abroad, to the World Scrabble Championship and other international tournaments. Parents, meanwhile, struggle to find an activity for their children that is positive and prestigious but still relaxed.\n\nINASA (Indonesia Australia Scrabble Academy) teaches English Scrabble from the first game to tournament play. Players train logic and math from an early age and build their English vocabulary as they go. Fadlan Satria, one of Indonesia's Scrabble grandmasters, founded the academy.",
+      "image": "/uploads/inasa-5.webp",
+      "imageAlt": "A smiling woman sitting with a group of children around a game"
     },
     {
       "type": "services",
@@ -67,11 +69,6 @@
           "image": "/uploads/inasa-4.webp",
           "alt": "An INASA coach leaning over a Scrabble board as teenagers play",
           "caption": "A coach follows a game between young players."
-        },
-        {
-          "image": "/uploads/inasa-5.webp",
-          "alt": "A smiling woman sitting with a group of children around a game",
-          "caption": "Kids and a coach share a laugh over the board."
         },
         {
           "image": "/uploads/inasa-8.webp",

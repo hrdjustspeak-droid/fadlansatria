@@ -14,9 +14,11 @@
     {
       "type": "richText",
       "enabled": true,
-      "variant": "two-column",
+      "variant": "image-left",
       "title": "The problem",
-      "body": "Many capable young Indonesians lose out on scholarships, jobs, and promotions because they freeze when they have to present their ideas, especially in English. Good communication training is usually expensive, heavy on theory, and found mostly in a few big cities.\n\nFadlan Satria founded Just Speak Indonesia in Bandar Lampung in September 2014 to make speaking practice frequent, affordable, and practical, so learners build confidence by speaking again and again."
+      "body": "Many capable young Indonesians lose out on scholarships, jobs, and promotions because they freeze when they have to present their ideas, especially in English. Good communication training is usually expensive, heavy on theory, and found mostly in a few big cities.\n\nFadlan Satria founded Just Speak Indonesia in Bandar Lampung in September 2014 to make speaking practice frequent, affordable, and practical, so learners build confidence by speaking again and again.",
+      "image": "/uploads/jsi-6.webp",
+      "imageAlt": "Male students in school uniforms posing together with Just Speak facilitators"
     },
     {
       "type": "services",
@@ -102,11 +104,6 @@
           "image": "/uploads/jsi-3.webp",
           "alt": "Mr. Reinaldy of Just Speak speaking on stage in front of an English Camp 2025 banner",
           "caption": "Mr. Reinaldy opens Just Speak's English Camp 2025 at Pondok Pesantren Raudhatul Ulum, Ogan Ilir, South Sumatra."
-        },
-        {
-          "image": "/uploads/jsi-6.webp",
-          "alt": "Male students in school uniforms posing together with Just Speak facilitators",
-          "caption": "English Camp participants at Baitul Muslim, a school in rural East Lampung."
         },
         {
           "image": "/uploads/jsi-4.webp",

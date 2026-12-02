@@ -14,9 +14,11 @@
     {
       "type": "richText",
       "enabled": true,
-      "variant": "two-column",
+      "variant": "image-left",
       "title": "The problem",
-      "body": "SMEs and enterprises need practical mindset and skill development, yet lack a single, all-in-one solution. Most people learn selling, leading a team, or reading a financial report on the job, and pay for every mistake along the way.\n\nBISA Academy (*bisa* means \"can\" in Indonesian) packages these skills into face-to-face classes across three levels, with group sessions and one-on-one coaching."
+      "body": "SMEs and enterprises need practical mindset and skill development, yet lack a single, all-in-one solution. Most people learn selling, leading a team, or reading a financial report on the job, and pay for every mistake along the way.\n\nBISA Academy (*bisa* means \"can\" in Indonesian) packages these skills into face-to-face classes across three levels, with group sessions and one-on-one coaching.",
+      "image": "/uploads/bisa-3.webp",
+      "imageAlt": "BISA Academy mentors entrepreneurs one-on-one on product and brand development"
     },
     {
       "type": "services",
@@ -61,11 +63,6 @@
           "image": "/uploads/bisa-4.webp",
           "alt": "BISA Academy energizing a large audience at a youth leadership camp",
           "caption": "BISA Academy on stage at a youth camp"
-        },
-        {
-          "image": "/uploads/bisa-3.webp",
-          "alt": "BISA Academy mentors entrepreneurs one-on-one on product and brand development",
-          "caption": "BISA Academy coaches entrepreneurs one-on-one to sharpen their products and brands"
         },
         {
           "image": "/uploads/bisa-1.webp",
