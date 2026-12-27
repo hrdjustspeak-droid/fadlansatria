@@ -5,8 +5,8 @@
     "enabled": true,
     "eyebrow": "Project",
     "subtitle": "Using competitive English Scrabble to grow vocabulary, strategy, and sportsmanship.",
-    "image": "/uploads/inasa-banner.webp",
-    "imageAlt": "Young players concentrating over Scrabble boards next to an INASA Scrabble Academy banner",
+    "image": "/uploads/inasa-banner-2.webp",
+    "imageAlt": "Children smiling around a Scrabble board at an INASA session",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -52,29 +52,9 @@
       "title": "In pictures",
       "items": [
         {
-          "image": "/uploads/inasa-1.webp",
-          "alt": "Close-up of a Scrabble board mid-game with players' hands placing tiles",
-          "caption": "Tiles Battle: INASA's monthly Scrabble sparring session, open to the public."
-        },
-        {
-          "image": "/uploads/inasa-7.webp",
-          "alt": "Players concentrating over their boards at a Tiles Battle tournament",
-          "caption": "Players at Tiles Battle, under the event banner."
-        },
-        {
-          "image": "/uploads/inasa-2.webp",
-          "alt": "Children and parents playing Scrabble at tables in a café during Tiles Battle",
-          "caption": "Anyone can join, so kids, parents, and seasoned players share the same tables."
-        },
-        {
-          "image": "/uploads/inasa-4.webp",
-          "alt": "An INASA coach leaning over a Scrabble board as teenagers play",
-          "caption": "A coach follows a game between young players."
-        },
-        {
-          "image": "/uploads/inasa-8.webp",
-          "alt": "Young players arranging tiles while a girl speaks into a microphone",
-          "caption": "Young players work through a word challenge with tiles."
+          "image": "/uploads/inasa-9.webp",
+          "alt": "Children and adults in green INASA shirts holding trophies on stage",
+          "caption": "Young players and the INASA team with their trophies."
         },
         {
           "image": "/uploads/inasa-6.webp",
@@ -82,14 +62,19 @@
           "caption": "A young player receives a medal and a prize."
         },
         {
+          "image": "/uploads/inasa-10.webp",
+          "alt": "Children's hands arranging yellow letter tiles on a dark table",
+          "caption": "Kids arrange letter tiles into words."
+        },
+        {
+          "image": "/uploads/inasa-8.webp",
+          "alt": "Young players arranging tiles while a girl speaks into a microphone",
+          "caption": "Young players work through a word challenge with tiles."
+        },
+        {
           "image": "/uploads/inasa-3.webp",
           "alt": "Team in green jerseys on stage under an Anagram Challenge and Inasagram screen",
           "caption": "The INASA team on stage at one of the Tiles Battle editions."
-        },
-        {
-          "image": "/uploads/inasa-9.webp",
-          "alt": "Children and adults in green INASA shirts holding trophies on stage",
-          "caption": "Young players and the INASA team with their trophies."
         }
       ]
     },
