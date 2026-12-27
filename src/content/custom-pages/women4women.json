@@ -5,8 +5,8 @@
     "enabled": true,
     "eyebrow": "Mentorship platform",
     "subtitle": "A Southeast Asian mentorship platform that connects first-time women founders with experienced business mentors.",
-    "image": "/uploads/sample/project-1.webp",
-    "imageAlt": "Placeholder photo for Women4Women",
+    "image": "/uploads/w4w-banner.webp",
+    "imageAlt": "Fadlan Satria and a fellow presenter on stage introducing Women4Women at the YSEALI Academy Alumni Impact Conference 2025",
     "imageEdge": "frame",
     "edgeIntensity": "medium"
   },
@@ -14,9 +14,12 @@
     {
       "type": "richText",
       "enabled": true,
-      "variant": "two-column",
+      "variant": "image-left",
       "title": "The problem",
-      "body": "Many women in Southeast Asia start their first business without anyone experienced to turn to. Advice over coffee rarely becomes the steady guidance a young business needs.\n\nWomen4Women matches them with business mentors for one-on-one sessions on a digital platform. Sponsors cover the cost, so the platform is currently free to use. Fadlan Satria co-founded it with Stacie Phyo and Sinara Sagn."
+      "body": "Many women in Southeast Asia start their first business without anyone experienced to turn to. Advice over coffee rarely becomes the steady guidance a young business needs.\n\nWomen4Women matches them with business mentors for one-on-one sessions on a digital platform. Sponsors cover the cost, so the platform is currently free to use. Fadlan Satria co-founded it with Stacie Phyo and Sinara Sagn, and the team presented Women4Women at the YSEALI Academy Alumni Impact Conference 2025 in Ho Chi Minh City.",
+      "image": "/uploads/w4w-poster.webp",
+      "imageAlt": "Fadlan Satria pointing to a Women4Women poster that explains the platform and its progress journey",
+      "imageCaption": "Fadlan Satria with the Women4Women poster at the YSEALI Academy Alumni Impact Conference 2025."
     },
     {
       "type": "services",
@@ -49,24 +52,54 @@
     },
     {
       "type": "gallery",
-      "enabled": false,
+      "enabled": true,
       "variant": "carousel",
       "title": "In pictures",
       "items": [
         {
-          "image": "/uploads/sample/gallery-1.webp",
-          "alt": "Placeholder photo 1 for Women4Women",
-          "caption": "Photo placeholder"
+          "image": "/uploads/w4w-1.webp",
+          "alt": "Fadlan Satria and a fellow presenter on stage in front of a slide about the Women4Women founders",
+          "caption": "Introducing Women4Women on stage at the YSEALI Academy Alumni Impact Conference 2025."
         },
         {
-          "image": "/uploads/sample/gallery-2.webp",
-          "alt": "Placeholder photo 2 for Women4Women",
-          "caption": "Photo placeholder"
+          "image": "/uploads/w4w-2.webp",
+          "alt": "Fadlan Satria smiling as he speaks into a microphone on stage",
+          "caption": "Fadlan Satria explains how Women4Women matches first-time founders with mentors."
         },
         {
-          "image": "/uploads/sample/gallery-3.webp",
-          "alt": "Placeholder photo 3 for Women4Women",
-          "caption": "Photo placeholder"
+          "image": "/uploads/w4w-3.webp",
+          "alt": "A presenter explaining a slide listing what mentees get, including 1:1 virtual sessions",
+          "caption": "Walking the audience through what mentees get from the platform."
+        },
+        {
+          "image": "/uploads/w4w-4.webp",
+          "alt": "Fadlan Satria speaking into a microphone among seated attendees",
+          "caption": "Fadlan Satria speaks from the floor during a session."
+        },
+        {
+          "image": "/uploads/w4w-5.webp",
+          "alt": "A full conference hall of attendees seated at long tables",
+          "caption": "Attendees fill the hall in Ho Chi Minh City."
+        },
+        {
+          "image": "/uploads/w4w-6.webp",
+          "alt": "Conference attendees smiling and applauding",
+          "caption": "The audience applauds during a session."
+        },
+        {
+          "image": "/uploads/w4w-7.webp",
+          "alt": "An attendee standing with a microphone to ask a question",
+          "caption": "An attendee asks a question during the Q&A."
+        },
+        {
+          "image": "/uploads/w4w-8.webp",
+          "alt": "A large group photo of conference participants in a ballroom",
+          "caption": "Participants of the YSEALI Academy Alumni Impact Conference 2025."
+        },
+        {
+          "image": "/uploads/w4w-9.webp",
+          "alt": "Fadlan Satria and a fellow presenter beside the Women4Women poster in front of the conference backdrop",
+          "caption": "At the poster session with the Women4Women progress journey."
         }
       ]
     },
